@@ -83,4 +83,11 @@ public sealed class CrystalDeposit : MonoBehaviour, IPickaxeDamageable
         flash = null;
         visual.sharedMaterial = originalMaterial;
     }
+
+    internal bool CanReceivePickaxeHit =>
+        isActiveAndEnabled &&
+        hitsRemaining > 0 &&
+        OreInventory.PickaxeLevel == tier;
+
+    internal bool WillBreakOnNextHit => hitsRemaining <= 1;
 }

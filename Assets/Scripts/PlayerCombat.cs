@@ -22,6 +22,13 @@ public sealed class PlayerCombat : MonoBehaviour
     private bool attackRequested;
     private PlayerAttackDamage attackDamage;
 
+    [Header("Áudios da picareta")]
+    [SerializeField] private AudioSource pickaxeAudioSource;
+    [SerializeField] private AudioClip pickaxeSwingAudio;
+    [SerializeField] private AudioClip groundHitAudio;
+    [SerializeField] private AudioClip oreHitAudio;
+    [SerializeField] private AudioClip oreBreakAudio;
+
     public bool IsAttacking => attackRequested ||
         (animator != null && animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack"));
 
@@ -67,5 +74,45 @@ public sealed class PlayerCombat : MonoBehaviour
         return Keyboard.current?.spaceKey.wasPressedThisFrame == true ||
                Mouse.current?.leftButton.wasPressedThisFrame == true ||
                Gamepad.current?.buttonWest.wasPressedThisFrame == true;
+    }
+
+    internal void PlayGroundHitSound()
+    {
+        PlayPickaxeSound(groundHitAudio);
+    }
+
+    internal void PlayOreHitSound()
+    {
+        PlayPickaxeSound(oreHitAudio);
+    }
+
+    internal void PlayOreBreakSound()
+    {
+        PlayPickaxeSound(oreBreakAudio);
+    }
+
+    public void PlayPickaxeSwingSound()
+    {
+        Debug.Log("Evento de som da picareta foi chamado!");
+        PlayPickaxeSound(pickaxeSwingAudio);
+    }
+
+    private void PlayPickaxeSound(AudioClip clip)
+    {
+        if (pickaxeAudioSource == null)
+        {
+            Debug.LogError("AudioSource da picareta nao foi atribuido!");
+            return;
+        }
+
+        if (clip == null)
+        {
+            Debug.LogError("O AudioClip da picareta nao foi atribuido!");
+            return;
+        }
+
+        Debug.Log("Reproduzindo: " + clip.name);
+
+        pickaxeAudioSource.PlayOneShot(clip);
     }
 }
