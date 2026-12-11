@@ -12,6 +12,10 @@ public sealed class PickaxeUpgradePillar : MonoBehaviour
     [SerializeField] private GameObject prompt;
     [SerializeField] private Text buttonLabel;
     [SerializeField] private Text message;
+    [Header("Áudios da melhoria")]
+    [SerializeField] private AudioSource upgradeAudioSource;
+    [SerializeField] private AudioClip pickaxeUpgradeAudio;
+    [SerializeField] private AudioClip celebrationAudio;
 
     private bool CanInteract => player.IsAlive && Time.timeScale > 0f && !SceneFade.Busy &&
         ((Vector2)(player.transform.position - pillar.position)).sqrMagnitude <= interactionRange * interactionRange;
@@ -71,6 +75,25 @@ public sealed class PickaxeUpgradePillar : MonoBehaviour
         }
 
         OreInventory.Upgrade();
+        PlayUpgradeSounds();
         message.text = $"Picareta nível {OreInventory.PickaxeLevel} liberada!";
+    }
+
+    private void PlayUpgradeSounds()
+    {
+        if (upgradeAudioSource == null)
+        {
+            Debug.LogError("AudioSource da melhoria da picareta não foi atribuído!");
+            return;
+        }
+
+        if (pickaxeUpgradeAudio == null || celebrationAudio == null)
+        {
+            Debug.LogError("Os áudios da melhoria da picareta não foram atribuídos!");
+            return;
+        }
+
+        upgradeAudioSource.PlayOneShot(pickaxeUpgradeAudio);
+        upgradeAudioSource.PlayOneShot(celebrationAudio);
     }
 }

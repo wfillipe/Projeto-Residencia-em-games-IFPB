@@ -16,6 +16,9 @@ public sealed class SkeletonBehaviour : MonoBehaviour
     [SerializeField, Min(0f)] private float moveSpeed = 1.5f;
     [SerializeField, Min(1)] private int attackDamage = 2;
     [SerializeField, Min(0f)] private float attackCooldown = 0.6f;
+    [Header("Áudio de dano")]
+    [SerializeField] private AudioSource damageAudioSource;
+    [SerializeField] private AudioClip damageAudio;
 
     private readonly List<Collider2D> hits = new(8);
     private Health health;
@@ -36,6 +39,14 @@ public sealed class SkeletonBehaviour : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         visual = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        if (damageAudioSource == null)
+            damageAudioSource = GetComponent<AudioSource>();
+    }
+
+    private void OnEnable()
+    {
+        if (health != null)
+            health.Damaged += PlayDamageSound;
     }
 
     private void Start()
@@ -131,10 +142,19 @@ public sealed class SkeletonBehaviour : MonoBehaviour
 
     private void OnDisable()
     {
+        if (health != null)
+            health.Damaged -= PlayDamageSound;
+
         if (body != null)
             body.linearVelocity = Vector2.zero;
         if (animator != null)
             animator.speed = 1f;
+    }
+
+    private void PlayDamageSound()
+    {
+        if (damageAudioSource != null && damageAudio != null)
+            damageAudioSource.PlayOneShot(damageAudio);
     }
 
     private void OnDrawGizmosSelected() => AttackArea.Draw(attackArea);

@@ -28,6 +28,7 @@ public sealed class PlayerCombat : MonoBehaviour
     [SerializeField] private AudioClip groundHitAudio;
     [SerializeField] private AudioClip oreHitAudio;
     [SerializeField] private AudioClip oreBreakAudio;
+    [SerializeField] private AudioClip attackVoiceAudio;
 
     public bool IsAttacking => attackRequested ||
         (animator != null && animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack"));
@@ -54,6 +55,7 @@ public sealed class PlayerCombat : MonoBehaviour
         animator.SetFloat(AttackFacing, attackDirection.x < 0f ? 3f : attackDirection.x > 0f ? 2f : attackDirection.y > 0f ? 1f : 0f);
         attackRequested = true;
         animator.SetTrigger(Attack);
+        PlayPickaxeSound(attackVoiceAudio);
     }
 
     private void LateUpdate()

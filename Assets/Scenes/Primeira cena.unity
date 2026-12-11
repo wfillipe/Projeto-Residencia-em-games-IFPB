@@ -1093,6 +1093,7 @@ GameObject:
   - component: {fileID: 950104}
   - component: {fileID: 950009}
   - component: {fileID: 6230000000000000005}
+  - component: {fileID: 950105}
   m_Layer: 5
   m_Name: Menus
   m_TagString: Untagged
@@ -50311,6 +50312,9 @@ MonoBehaviour:
   prompt: {fileID: 6230000000000000000}
   buttonLabel: {fileID: 6230000000000000023}
   message: {fileID: 6230000000000000033}
+  upgradeAudioSource: {fileID: 950105}
+  pickaxeUpgradeAudio: {fileID: 8300000, guid: 21cb1cbecfd660f4f816724baf3a5d28, type: 3}
+  celebrationAudio: {fileID: 8300000, guid: ddb62def76f79bd48ae8c5d498eb9ab4, type: 3}
 --- !u!1 &6230000000000000010
 GameObject:
   m_ObjectHideFlags: 0
@@ -50658,3 +50662,31 @@ SceneRoots:
   - {fileID: 6200000000000000021}
   - {fileID: 333408174}
   - {fileID: 1149966834}
+--- !u!82 &950105
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 950100}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0

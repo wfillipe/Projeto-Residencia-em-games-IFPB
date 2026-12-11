@@ -599,6 +599,7 @@ MonoBehaviour:
   groundHitAudio: {fileID: 8300000, guid: 3d07a3175e3fa824bbf890f81983f5bc, type: 3}
   oreHitAudio: {fileID: 8300000, guid: 528afea697b9e40459826a398c5fdb83, type: 3}
   oreBreakAudio: {fileID: 8300000, guid: fc1814db7b597f144bf6d0cc3e99d9f7, type: 3}
+  attackVoiceAudio: {fileID: 8300000, guid: 67ececfeffedfa144a06385e37473b11, type: 3}
 --- !u!114 &114005
 MonoBehaviour:
   m_ObjectHideFlags: 0
