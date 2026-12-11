@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +14,12 @@ public sealed class PlayerController : MonoBehaviour
     [SerializeField, Min(0f)] private float moveSpeed = 3f;
     [SerializeField] private SpriteRenderer bodySprite;
     [SerializeField] private SpriteRenderer hairSprite;
+
+    [Header("Áudios")]
+    [SerializeField] private AudioSource footstepsSource;
+    [SerializeField] private AudioSource damageSource;
+    [SerializeField] private AudioClip walkingAudio;
+    [SerializeField] private AudioClip damageAudio;
 
     private Rigidbody2D body;
     private Animator animator;
@@ -34,27 +41,41 @@ public sealed class PlayerController : MonoBehaviour
         reaction = GetComponent<DamageReaction>();
     }
 
+    private void OnEnable()
+    {
+        if (health != null)
+            health.Damaged += PlayDamageSound;
+    }
+
     private void Update()
     {
         if (Time.timeScale == 0f || (health != null && !health.IsAlive) || (combat != null && combat.IsAttacking))
+        {
+            UpdateFootsteps(false);
             return;
+        }
 
         if (reaction != null && reaction.IsRecoiling)
         {
             animator.SetBool(IsMoving, false);
+            UpdateFootsteps(false);
             return;
         }
 
         direction = ReadDirection(Keyboard.current);
         bool moving = direction != Vector2.zero;
 
+        UpdateFootsteps(moving);
+
         if (moving)
         {
             facing = GetFacing(direction);
+
             // Em uma diagonal, o golpe usa o eixo vertical.
             AttackDirection = Mathf.Abs(direction.x) > Mathf.Abs(direction.y)
                 ? Vector2.right * Mathf.Sign(direction.x)
                 : Vector2.up * Mathf.Sign(direction.y);
+
             bool flip = direction.x < 0f;
 
             // Mantém a orientação ajustada para a arte da diagonal de costas.
@@ -78,21 +99,61 @@ public sealed class PlayerController : MonoBehaviour
 
         bool stopped = (health != null && !health.IsAlive) || (combat != null && combat.IsAttacking);
         body.linearVelocity = stopped ? Vector2.zero : direction * moveSpeed;
+
         if (health != null && !health.IsAlive)
             animator.SetBool(IsMoving, false);
+    }
+
+    // Controla o som dos passos conforme o movimento do personagem.
+    private void UpdateFootsteps(bool moving)
+    {
+        if (footstepsSource == null || walkingAudio == null)
+            return;
+
+        if (moving)
+        {
+            if (!footstepsSource.isPlaying)
+            {
+                footstepsSource.clip = walkingAudio;
+                footstepsSource.loop = true;
+                footstepsSource.Play();
+            }
+        }
+        else if (footstepsSource.isPlaying)
+        {
+            footstepsSource.Stop();
+        }
+    }
+
+    // Reproduz o gemido quando o personagem recebe dano.
+    private void PlayDamageSound()
+    {
+        if (damageSource != null && damageAudio != null)
+            damageSource.PlayOneShot(damageAudio);
     }
 
     private void OnDisable()
     {
         direction = Vector2.zero;
-        body.linearVelocity = Vector2.zero;
-        animator.SetBool(IsMoving, false);
+
+        if (body != null)
+            body.linearVelocity = Vector2.zero;
+
+        if (animator != null)
+            animator.SetBool(IsMoving, false);
+
+        if (footstepsSource != null)
+            footstepsSource.Stop();
+
+        if (health != null)
+            health.Damaged -= PlayDamageSound;
     }
 
     internal void SetSpriteFacing(bool flip)
     {
         if (bodySprite != null && bodySprite.flipX != flip)
             bodySprite.flipX = flip;
+
         if (hairSprite != null && hairSprite.flipX != flip)
             hairSprite.flipX = flip;
     }
@@ -114,15 +175,22 @@ public sealed class PlayerController : MonoBehaviour
         bool left = keys != null && (keys.aKey.isPressed || keys.leftArrowKey.isPressed);
         bool up = keys != null && (keys.wKey.isPressed || keys.upArrowKey.isPressed);
         bool down = keys != null && (keys.sKey.isPressed || keys.downArrowKey.isPressed);
-        Vector2 keyboardDirection = new Vector2((right ? 1 : 0) - (left ? 1 : 0),
-                           (up ? 1 : 0) - (down ? 1 : 0)).normalized;
+
+        Vector2 keyboardDirection = new Vector2(
+            (right ? 1 : 0) - (left ? 1 : 0),
+            (up ? 1 : 0) - (down ? 1 : 0)
+        ).normalized;
+
         var gamepad = Gamepad.current;
+
         if (keyboardDirection != Vector2.zero || gamepad == null)
             return keyboardDirection;
 
         Vector2 pad = gamepad.dpad.ReadValue();
+
         if (pad == Vector2.zero)
             pad = gamepad.leftStick.ReadValue();
+
         if (pad.sqrMagnitude < 0.09f)
             return Vector2.zero;
 
@@ -132,6 +200,7 @@ public sealed class PlayerController : MonoBehaviour
         float absY = Mathf.Abs(pad.y);
         float x = absX >= diagonalThreshold * absY ? Mathf.Sign(pad.x) : 0f;
         float y = absY >= diagonalThreshold * absX ? Mathf.Sign(pad.y) : 0f;
+
         return new Vector2(x, y).normalized;
     }
 }
