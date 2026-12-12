@@ -71,8 +71,18 @@ public sealed class PlayerAttackDamage : MonoBehaviour
 
             if (target is CrystalDeposit deposit)
             {
-                if (!deposit.CanReceivePickaxeHit)
+                if (!deposit.isActiveAndEnabled)
                     continue;
+
+                if (!deposit.CanReceivePickaxeHit)
+                {
+                    if (deposit.Tier != OreInventory.PickaxeLevel)
+                    {
+                        hitSomething = true;
+                        GameMenus.ShowMiningHint(deposit.Tier);
+                    }
+                    continue;
+                }
 
                 hitSomething = true;
                 hitOre = true;

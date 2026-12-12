@@ -39,7 +39,11 @@ O jogador explora cavernas, utiliza uma picareta para minerar recursos, enfrenta
 - `WASD` ou setas direcionais: movimentar o personagem.
 - `Espaço`: atacar com a picareta.
 - Botão esquerdo do mouse: atacar com a picareta.
+- `E`: interagir com o pilar da forja.
 - `Esc`: abrir ou fechar o menu de pausa.
+- `−` e `+`: ajustar o volume geral no menu principal ou durante a pausa. O jogo guarda a preferência neste computador.
+
+`Reiniciar fase` repõe a vida e os inimigos da fase atual e preserva a picareta e os minérios da partida. Para começar uma nova partida, volte ao menu principal e escolha `Jogar`.
 
 ## Estrutura de áudio
 

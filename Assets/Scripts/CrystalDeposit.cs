@@ -13,6 +13,8 @@ public sealed class CrystalDeposit : MonoBehaviour, IPickaxeDamageable
     [SerializeField, Min(0.01f)] private float flashDuration = 0.12f;
     [SerializeField] private Material flashMaterial;
 
+    public int Tier => tier;
+
     private SpriteRenderer visual;
     private BoxCollider2D footprint;
     private Material originalMaterial;

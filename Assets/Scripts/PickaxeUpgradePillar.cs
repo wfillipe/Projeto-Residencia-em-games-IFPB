@@ -32,7 +32,9 @@ public sealed class PickaxeUpgradePillar : MonoBehaviour
             return;
 
         int level = OreInventory.PickaxeLevel;
-        buttonLabel.text = level < 3 ? $"Melhorar picareta para nível {level + 1} [E]" : "Picareta no nível máximo";
+        int required = GameManager.Settings?.OresForUpgrade(level) ?? 3;
+        int collected = Mathf.Min(required, OreInventory.CountForTier(level));
+        buttonLabel.text = level < 3 ? $"Melhorar picareta para nível {level + 1} ({collected}/{required}) [E]" : "Picareta no nível máximo";
         if (Keyboard.current?.eKey.wasPressedThisFrame == true || ClickedPillar())
             Interact();
     }
@@ -75,6 +77,9 @@ public sealed class PickaxeUpgradePillar : MonoBehaviour
         }
 
         OreInventory.Upgrade();
+        GameMenus.Announce(OreInventory.PickaxeLevel == 3
+            ? "Arena liberada. Siga pela saída da forja."
+            : "Picareta amarela liberada. Siga para a próxima caverna.");
         PlayUpgradeSounds();
         message.text = $"Picareta nível {OreInventory.PickaxeLevel} liberada!";
     }
