@@ -212,7 +212,10 @@ MonoBehaviour:
     m_Bits: 4294967295
   moveSpeed: 2.35
   attackDamage: 1
-  attackCooldown: 0.8
+  attackCooldown: 0.64
+  attackWindup: 0.12
+  retreatDuration: 0.34
+  retreatSpeed: 3
   heartDrop: {fileID: 114100, guid: 4a86da0277024f2db3891ef86e7fb7eb, type: 3}
   heartDropChance: 70
   goldDrop: {fileID: 114100, guid: 06b682618b8b4324aa6c856968b9377e, type: 3}

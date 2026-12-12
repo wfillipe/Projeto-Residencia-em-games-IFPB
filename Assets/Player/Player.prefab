@@ -613,6 +613,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4380932694d14465b4bcc1baa1fb3354, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackDamage
+  oreImpact: {fileID: 21300000, guid: 4630edf031b74259bdbee26802550ac1, type: 3}
+  enemyImpact: {fileID: 21300000, guid: 65e65ba34e074ed3bc5f77854ae75d49, type: 3}
   damage: 1
   attackArea: {fileID: 610002}
   rightAttackArea: {fileID: 610003}

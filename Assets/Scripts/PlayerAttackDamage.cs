@@ -1,4 +1,5 @@
 
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,6 +12,10 @@ public sealed class PlayerAttackDamage : MonoBehaviour
     [SerializeField] private BoxCollider2D rightAttackArea;
     [SerializeField] private BoxCollider2D leftAttackArea;
     [SerializeField] private LayerMask hitLayers = ~0;
+
+    [Header("Faíscas da picareta")]
+    [SerializeField] private Sprite oreImpact;
+    [SerializeField] private Sprite enemyImpact;
 
     // Reutiliza os resultados e impede dano duplicado em alvos com vários colisores.
     private readonly List<Collider2D> hitColliders = new(8);
@@ -90,12 +95,16 @@ public sealed class PlayerAttackDamage : MonoBehaviour
                 if (deposit.WillBreakOnNextHit)
                     oreBroken = true;
 
+                ShowImpact(oreImpact, hit);
                 target.TakePickaxeDamage(damage);
             }
             else if (target is Health targetHealth)
             {
                 hitSomething = true;
+                int previousHealth = targetHealth.Current;
                 targetHealth.TakeDamage(damage + (PlayerUpgrades.Has(PlayerUpgrades.Upgrade.Damage) ? 1 : 0), body.position);
+                if (targetHealth.Current < previousHealth)
+                    ShowImpact(enemyImpact, hit);
             }
             else
             {
@@ -114,6 +123,36 @@ public sealed class PlayerAttackDamage : MonoBehaviour
         else if (!hitSomething)
         {
             combat.PlayGroundHitSound();
+        }
+    }
+
+    private void ShowImpact(Sprite sprite, Collider2D target)
+    {
+        if (sprite == null)
+            return;
+
+        var spark = new GameObject("Faísca da picareta");
+        Vector2 attackCenter = activeAttackArea.transform.TransformPoint(activeAttackArea.offset);
+        Vector2 point = target.ClosestPoint(attackCenter);
+        spark.transform.position = new Vector3(point.x, point.y, target.transform.position.z);
+
+        var visual = spark.AddComponent<SpriteRenderer>();
+        visual.sprite = sprite;
+        visual.sortingLayerName = "Y-Sort";
+        visual.sortingOrder = 110;
+        const float duration = 0.16f;
+        Destroy(spark, duration);
+        StartCoroutine(FadeImpact(visual, duration));
+    }
+
+    private static IEnumerator FadeImpact(SpriteRenderer visual, float duration)
+    {
+        for (float elapsed = 0f; visual != null && elapsed < duration; elapsed += Time.deltaTime)
+        {
+            float progress = elapsed / duration;
+            visual.transform.localScale = Vector3.one * Mathf.Lerp(0.6f, 1.15f, progress);
+            visual.color = new Color(1f, 1f, 1f, 1f - progress);
+            yield return null;
         }
     }
 

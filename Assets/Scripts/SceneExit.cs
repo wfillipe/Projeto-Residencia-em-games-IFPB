@@ -9,6 +9,8 @@ public sealed class SceneExit : MonoBehaviour
     [SerializeField] private string maxLevelDestinationScene;
     [SerializeField] private SceneFade fade;
 
+    [SerializeField] private string markerLabel;
+
     private TextMesh marker;
     private Transform player;
 
@@ -39,7 +41,8 @@ public sealed class SceneExit : MonoBehaviour
         if (near)
         {
             string destination = CurrentDestination();
-            marker.text = destination == maxLevelDestinationScene ? "Arena" :
+            marker.text = !string.IsNullOrEmpty(markerLabel) ? markerLabel :
+                destination == maxLevelDestinationScene ? "Arena" :
                 destination == upgradedDestinationScene ? "Caverna profunda" :
                 destination.EndsWith("Primeira cena.unity") ? "Voltar à forja" : "Entrada da caverna";
         }

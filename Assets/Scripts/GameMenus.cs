@@ -22,6 +22,8 @@ public sealed class GameMenus : MonoBehaviour
 
     [Header("Desfecho da arena")]
     [SerializeField] private Health bossHealth;
+    [SerializeField] private GameObject bossExit;
+    [SerializeField] private string victoryMessage = "Você sobreviveu, por enquanto...";
     [SerializeField] private CanvasGroup endingPanel;
     [SerializeField] private Text endingMessage;
     [SerializeField] private Text deathTitle;
@@ -205,8 +207,17 @@ public sealed class GameMenus : MonoBehaviour
 
     private void CheckBossDefeat()
     {
-        if (!bossHealth.IsAlive && !dying && !ending && playerHealth.IsAlive)
-            StartCoroutine(ShowArenaEnding(true));
+        if (bossHealth.IsAlive || dying || ending || !playerHealth.IsAlive)
+            return;
+
+        if (bossExit != null)
+        {
+            bossExit.SetActive(true);
+            ShowObjective("Passagem aberta. Siga ao norte para o duelo final.");
+            return;
+        }
+
+        StartCoroutine(ShowArenaEnding(true));
     }
 
     private IEnumerator ShowArenaEnding(bool survived)
@@ -216,7 +227,7 @@ public sealed class GameMenus : MonoBehaviour
             yield return new WaitForSeconds(0.6f);
 
         Time.timeScale = 0f;
-        endingMessage.text = survived ? "Você sobreviveu, por enquanto..." : "Continua...";
+        endingMessage.text = survived ? victoryMessage : "Continua...";
         endingPanel.alpha = 0f;
         endingPanel.gameObject.SetActive(true);
         for (float elapsed = 0f; elapsed < endingFadeDuration; elapsed += Time.unscaledDeltaTime)

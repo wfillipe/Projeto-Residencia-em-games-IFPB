@@ -20,7 +20,10 @@ public sealed class SkeletonBehaviour : MonoBehaviour
     [SerializeField] private AudioSource damageAudioSource;
     [SerializeField] private AudioClip damageAudio;
 
+    [Header("Ritmo do ataque")]
     [SerializeField, Min(0f)] private float attackWindup;
+    [SerializeField, Min(0f)] private float retreatDuration;
+    [SerializeField, Min(0f)] private float retreatSpeed = 2f;
 
     [SerializeField] private HeartPickup heartDrop;
     [SerializeField, Range(0, 100)] private int heartDropChance = 70;
@@ -28,6 +31,8 @@ public sealed class SkeletonBehaviour : MonoBehaviour
     [SerializeField] private HeartPickup goldDrop;
 
     private float strikeAnimationAt;
+    private float retreatUntil;
+    private Vector2 strikeDirection;
     private Color originalColor;
     private readonly List<Collider2D> hits = new(8);
     private Health health;
@@ -104,12 +109,24 @@ public sealed class SkeletonBehaviour : MonoBehaviour
             {
                 attacking = false;
                 animator.SetBool(IsAttacking, false);
-                nextAttack = Time.time + attackCooldown;
+                nextAttack = Time.time + Mathf.Max(attackCooldown, retreatDuration);
+                retreatUntil = Time.time + retreatDuration;
             }
             return;
         }
 
         if (player == null || !player.IsAlive)
+            return;
+
+        // O recuo segue a direção oposta ao golpe, mesmo se o jogador mudar de lado.
+        if (Time.time < retreatUntil)
+        {
+            body.linearVelocity = -strikeDirection * retreatSpeed;
+            animator.SetBool(IsMoving, true);
+            return;
+        }
+
+        if (Time.time < nextAttack)
             return;
 
         Vector2 direction = (Vector2)player.transform.position - body.position;
@@ -122,11 +139,12 @@ public sealed class SkeletonBehaviour : MonoBehaviour
 
         if (distanceSquared <= attackStartDistance * attackStartDistance)
         {
-            if (Time.time >= nextAttack && attackArea != null)
+            if (attackArea != null)
             {
                 // Mantém a direção do golpe até o quadro de impacto.
-                if (distanceSquared > 0f)
-                    AttackArea.Aim(attackArea, direction);
+                strikeDirection = distanceSquared > 0f ? direction.normalized :
+                    visual.flipX ? Vector2.left : Vector2.right;
+                AttackArea.Aim(attackArea, strikeDirection);
                 attacking = true;
                 hitApplied = false;
                 strikeAnimationAt = Time.time + attackWindup;

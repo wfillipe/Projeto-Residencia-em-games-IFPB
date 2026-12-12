@@ -8,10 +8,34 @@ public sealed class PlayerHearts : MonoBehaviour
     [SerializeField] private Color filledColor = new(0.94f, 0.24f, 0.30f);
     [SerializeField] private Color emptyColor = new(0.23f, 0.14f, 0.19f);
 
+    [SerializeField] private Image rollIndicator;
+    private PlayerController player;
+
     private void Start()
     {
         if (health != null)
+        {
+            player = health.GetComponent<PlayerController>();
             Refresh();
+        }
+        RefreshRollIndicator();
+    }
+
+    private void Update()
+    {
+        if (rollIndicator != null)
+            RefreshRollIndicator();
+    }
+
+    private void RefreshRollIndicator()
+    {
+        if (rollIndicator == null)
+            return;
+
+        rollIndicator.enabled = player != null && health.IsAlive &&
+            PlayerUpgrades.Has(PlayerUpgrades.Upgrade.Roll);
+        if (rollIndicator.enabled)
+            rollIndicator.color = player.IsRollReady ? Color.white : new Color(0.48f, 0.48f, 0.48f, 0.6f);
     }
 
     private void OnEnable()

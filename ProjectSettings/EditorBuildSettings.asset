@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/boss arena.unity
     guid: 4b1a766a5b614e949ae8b10efa836124
+  - enabled: 1
+    path: Assets/Scenes/Arena Final.unity
+    guid: 404c76033281486f9877dde706855ad2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

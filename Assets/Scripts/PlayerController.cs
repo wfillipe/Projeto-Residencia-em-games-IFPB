@@ -31,6 +31,8 @@ public sealed class PlayerController : MonoBehaviour
     private DamageReaction reaction;
     private bool lastMovementFlip;
 
+    [SerializeField, Min(1f)] private float rollSpeedMultiplier = 2.6f;
+
     private const float RollDuration = 0.32f;
     private static readonly int RollState = Animator.StringToHash("Base Layer.Roll");
     private static readonly int IdleState = Animator.StringToHash("Base Layer.Idle");
@@ -40,6 +42,8 @@ public sealed class PlayerController : MonoBehaviour
     private bool rolling;
 
     internal bool IsRolling => rolling;
+    internal bool IsRollReady => !rolling && Time.time >= nextRoll &&
+        (combat == null || !combat.IsAttacking) && (reaction == null || !reaction.IsRecoiling);
     internal Vector2 AttackDirection { get; private set; } = Vector2.down;
 
     private void Awake()
@@ -84,7 +88,7 @@ public sealed class PlayerController : MonoBehaviour
         direction = ReadDirection(Keyboard.current);
         bool moving = direction != Vector2.zero;
 
-        if (PlayerUpgrades.Has(PlayerUpgrades.Upgrade.Roll) && Time.time >= nextRoll &&
+        if (PlayerUpgrades.Has(PlayerUpgrades.Upgrade.Roll) && IsRollReady &&
             (Keyboard.current?.leftShiftKey.wasPressedThisFrame == true ||
              Keyboard.current?.rightShiftKey.wasPressedThisFrame == true ||
              Gamepad.current?.buttonEast.wasPressedThisFrame == true))
@@ -136,7 +140,7 @@ public sealed class PlayerController : MonoBehaviour
         bool stopped = (health != null && !health.IsAlive) || (combat != null && combat.IsAttacking);
         float speed = moveSpeed * (PlayerUpgrades.Has(PlayerUpgrades.Upgrade.Speed) ? 1.2f : 1f);
         body.linearVelocity = stopped ? Vector2.zero :
-            rolling && Time.time < rollUntil ? rollDirection * (moveSpeed * 2.35f) : direction * speed;
+            rolling && Time.time < rollUntil ? rollDirection * (moveSpeed * rollSpeedMultiplier) : direction * speed;
 
         if (health != null && !health.IsAlive)
             animator.SetBool(IsMoving, false);
