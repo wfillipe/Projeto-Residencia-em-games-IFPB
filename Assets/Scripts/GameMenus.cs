@@ -37,6 +37,8 @@ public sealed class GameMenus : MonoBehaviour
     private float objectiveUntil;
     private float nextMiningHint;
     private bool returnHintShown;
+    [SerializeField] private MerchantShop shop;
+
     private Animator playerAnimator;
     private bool ending;
     private bool dying;
@@ -173,7 +175,9 @@ public sealed class GameMenus : MonoBehaviour
         if (pausePanel != null && (Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
                                    Gamepad.current?.startButton.wasPressedThisFrame == true))
         {
-            if (pausePanel.activeSelf)
+            if (shop != null && shop.IsOpen)
+                shop.Close();
+            else if (pausePanel.activeSelf)
                 Resume();
             else
             {
@@ -190,6 +194,8 @@ public sealed class GameMenus : MonoBehaviour
             return;
 
         dying = true;
+        if (shop != null)
+            shop.Close();
         if (pausePanel != null)
             pausePanel.SetActive(false);
         Time.timeScale = 1f;
@@ -271,7 +277,10 @@ public sealed class GameMenus : MonoBehaviour
 
         changingScene = true;
         if (resetProgress)
+        {
             OreInventory.Reset();
+            PlayerUpgrades.Reset();
+        }
         Time.timeScale = 1f;
         if (buttonClickAudio != null)
         {

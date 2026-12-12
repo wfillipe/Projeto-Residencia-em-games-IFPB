@@ -31,6 +31,15 @@ public sealed class PlayerController : MonoBehaviour
     private DamageReaction reaction;
     private bool lastMovementFlip;
 
+    private const float RollDuration = 0.32f;
+    private static readonly int RollState = Animator.StringToHash("Base Layer.Roll");
+    private static readonly int IdleState = Animator.StringToHash("Base Layer.Idle");
+    private Vector2 rollDirection;
+    private float rollUntil;
+    private float nextRoll;
+    private bool rolling;
+
+    internal bool IsRolling => rolling;
     internal Vector2 AttackDirection { get; private set; } = Vector2.down;
 
     private void Awake()
@@ -56,6 +65,15 @@ public sealed class PlayerController : MonoBehaviour
             return;
         }
 
+        if (rolling)
+        {
+            if (Time.time < rollUntil)
+                return;
+
+            rolling = false;
+            animator.Play(IdleState, 0, 0f);
+        }
+
         if (reaction != null && reaction.IsRecoiling)
         {
             animator.SetBool(IsMoving, false);
@@ -65,6 +83,23 @@ public sealed class PlayerController : MonoBehaviour
 
         direction = ReadDirection(Keyboard.current);
         bool moving = direction != Vector2.zero;
+
+        if (PlayerUpgrades.Has(PlayerUpgrades.Upgrade.Roll) && Time.time >= nextRoll &&
+            (Keyboard.current?.leftShiftKey.wasPressedThisFrame == true ||
+             Keyboard.current?.rightShiftKey.wasPressedThisFrame == true ||
+             Gamepad.current?.buttonEast.wasPressedThisFrame == true))
+        {
+            rollDirection = moving ? direction : AttackDirection;
+            rollUntil = Time.time + RollDuration;
+            nextRoll = Time.time + 0.85f;
+            rolling = true;
+            if (health != null)
+                health.ProtectUntil(rollUntil);
+            SetSpriteFacing(rollDirection.x < 0f);
+            animator.Play(RollState, 0, 0f);
+            UpdateFootsteps(false);
+            return;
+        }
 
         UpdateFootsteps(moving);
 
@@ -99,7 +134,9 @@ public sealed class PlayerController : MonoBehaviour
             return;
 
         bool stopped = (health != null && !health.IsAlive) || (combat != null && combat.IsAttacking);
-        body.linearVelocity = stopped ? Vector2.zero : direction * moveSpeed;
+        float speed = moveSpeed * (PlayerUpgrades.Has(PlayerUpgrades.Upgrade.Speed) ? 1.2f : 1f);
+        body.linearVelocity = stopped ? Vector2.zero :
+            rolling && Time.time < rollUntil ? rollDirection * (moveSpeed * 2.35f) : direction * speed;
 
         if (health != null && !health.IsAlive)
             animator.SetBool(IsMoving, false);

@@ -95,7 +95,7 @@ public sealed class PlayerAttackDamage : MonoBehaviour
             else if (target is Health targetHealth)
             {
                 hitSomething = true;
-                targetHealth.TakeDamage(damage, body.position);
+                targetHealth.TakeDamage(damage + (PlayerUpgrades.Has(PlayerUpgrades.Upgrade.Damage) ? 1 : 0), body.position);
             }
             else
             {

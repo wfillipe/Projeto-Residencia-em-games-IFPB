@@ -215,6 +215,7 @@ MonoBehaviour:
   attackCooldown: 1.05
   heartDrop: {fileID: 114100, guid: 4a86da0277024f2db3891ef86e7fb7eb, type: 3}
   heartDropChance: 70
+  goldDrop: {fileID: 114100, guid: 06b682618b8b4324aa6c856968b9377e, type: 3}
   attackWindup: 0.45
   damageAudioSource: {fileID: 950011}
   damageAudio: {fileID: 8300000, guid: ee018430396cbc44eb3ed0528b43dd0b, type: 3}

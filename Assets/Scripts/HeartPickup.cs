@@ -5,6 +5,8 @@ public sealed class HeartPickup : MonoBehaviour
     [SerializeField, Min(0.1f)] private float pickupRadius = 0.5f;
     [SerializeField] private AudioClip collectSound;
 
+    [SerializeField] private bool givesGold;
+
     private Health player;
 
     private void Start()
@@ -20,9 +22,11 @@ public sealed class HeartPickup : MonoBehaviour
             return;
 
         if (((Vector2)(player.transform.position - transform.position)).sqrMagnitude <= pickupRadius * pickupRadius &&
-            player.TryHeal(1))
+            player.IsAlive && (givesGold || player.TryHeal(1)))
         {
             enabled = false;
+            if (givesGold)
+                PlayerUpgrades.CollectGold();
             if (collectSound != null)
             {
                 var listenerPosition = Camera.main != null ? Camera.main.transform.position : player.transform.position;

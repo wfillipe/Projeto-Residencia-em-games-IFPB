@@ -45,7 +45,7 @@ public sealed class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
-        if (Time.timeScale == 0f || attackDamage == null || !attackDamage.isActiveAndEnabled || !attackDamage.HasArea || (reaction != null && reaction.IsRecoiling) || (health != null && !health.IsAlive) || !AttackPressed() || !animator.isActiveAndEnabled || IsAttacking)
+        if (Time.timeScale == 0f || movement.IsRolling || attackDamage == null || !attackDamage.isActiveAndEnabled || !attackDamage.HasArea || (reaction != null && reaction.IsRecoiling) || (health != null && !health.IsAlive) || !AttackPressed() || !animator.isActiveAndEnabled || IsAttacking)
             return;
 
         attackDirection = movement.AttackDirection;

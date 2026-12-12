@@ -25,6 +25,8 @@ public sealed class SkeletonBehaviour : MonoBehaviour
     [SerializeField] private HeartPickup heartDrop;
     [SerializeField, Range(0, 100)] private int heartDropChance = 70;
 
+    [SerializeField] private HeartPickup goldDrop;
+
     private float strikeAnimationAt;
     private Color originalColor;
     private readonly List<Collider2D> hits = new(8);
@@ -54,7 +56,7 @@ public sealed class SkeletonBehaviour : MonoBehaviour
     private void OnEnable()
     {
         if (health != null)
-            health.Damaged += PlayDamageSound;
+            health.Damaged += OnDamaged;
     }
 
     private void Start()
@@ -81,8 +83,6 @@ public sealed class SkeletonBehaviour : MonoBehaviour
         if (!health.IsAlive)
         {
             dead = true;
-            if (heartDrop != null && Random.Range(0, 100) < heartDropChance)
-                Instantiate(heartDrop, transform.position, Quaternion.identity);
             visual.color = originalColor;
             body.simulated = false;
             animator.SetBool(IsAttacking, false);
@@ -164,7 +164,7 @@ public sealed class SkeletonBehaviour : MonoBehaviour
     private void OnDisable()
     {
         if (health != null)
-            health.Damaged -= PlayDamageSound;
+            health.Damaged -= OnDamaged;
 
         if (visual != null)
             visual.color = originalColor;
@@ -174,10 +174,18 @@ public sealed class SkeletonBehaviour : MonoBehaviour
             animator.speed = 1f;
     }
 
-    private void PlayDamageSound()
+    private void OnDamaged()
     {
         if (damageAudioSource != null && damageAudio != null)
             damageAudioSource.PlayOneShot(damageAudio);
+
+        if (health.IsAlive)
+            return;
+
+        if (goldDrop != null)
+            Instantiate(goldDrop, transform.position, Quaternion.identity);
+        if (heartDrop != null && Random.Range(0, 100) < heartDropChance)
+            Instantiate(heartDrop, transform.position + Vector3.right * 0.4f, Quaternion.identity);
     }
 
     private void OnDrawGizmosSelected() => AttackArea.Draw(attackArea);

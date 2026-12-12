@@ -15,6 +15,10 @@ public sealed class Health : MonoBehaviour, IPickaxeDamageable
     public event Action Changed;
     public event Action<Vector2?> Hit;
 
+    private float protectedUntil;
+
+    internal void ProtectUntil(float endTime) => protectedUntil = endTime;
+
     private void Awake()
     {
         if (useGameManagerEnemyHealth && GameManager.Settings is GameManager manager)
@@ -25,7 +29,7 @@ public sealed class Health : MonoBehaviour, IPickaxeDamageable
 
     public void TakeDamage(int amount, Vector2? source = null)
     {
-        if (amount <= 0 || !IsAlive)
+        if (amount <= 0 || !IsAlive || Time.time < protectedUntil)
             return;
 
         Current = Mathf.Max(0, Current - amount);

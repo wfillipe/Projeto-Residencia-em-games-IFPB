@@ -3,35 +3,35 @@ guid: 975265908bb1c9043bfe86b61933c9d5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6186038201042990286
-    second: base_roll_strip10_0
+      213: 202000000
+    second: base_roll_0
   - first:
-      213: 8182832070407239266
-    second: base_roll_strip10_1
+      213: 202000001
+    second: base_roll_1
   - first:
-      213: 8154843363093413248
-    second: base_roll_strip10_2
+      213: 202000002
+    second: base_roll_2
   - first:
-      213: 6205028601131157402
-    second: base_roll_strip10_3
+      213: 202000003
+    second: base_roll_3
   - first:
-      213: -6570595446944903160
-    second: base_roll_strip10_4
+      213: 202000004
+    second: base_roll_4
   - first:
-      213: 2535153471880090497
-    second: base_roll_strip10_5
+      213: 202000005
+    second: base_roll_5
   - first:
-      213: -1339830546855436765
-    second: base_roll_strip10_6
+      213: 202000006
+    second: base_roll_6
   - first:
-      213: 4408092889203253716
-    second: base_roll_strip10_7
+      213: 202000007
+    second: base_roll_7
   - first:
-      213: 1210735215153094283
-    second: base_roll_strip10_8
+      213: 202000008
+    second: base_roll_8
   - first:
-      213: -5607007952868910695
-    second: base_roll_strip10_9
+      213: 202000009
+    second: base_roll_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -64,7 +64,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -78,7 +78,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -129,223 +129,193 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: base_roll_strip10_0
+      name: base_roll_0
       rect:
         serializedVersion: 2
-        x: 42
-        y: 24
-        width: 13
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 23b06dbf707c62aa0800000000000000
-      internalID: -6186038201042990286
+      spriteID: bf290aee24144c209803fc8d3c1f7bcf
+      internalID: 202000000
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: base_roll_strip10_1
+      name: base_roll_1
       rect:
         serializedVersion: 2
-        x: 140
-        y: 24
-        width: 13
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 96
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2663c4dd9624f8170800000000000000
-      internalID: 8182832070407239266
+      spriteID: 8f30bf1a298b4cce83b7113bbb80a1e7
+      internalID: 202000001
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: base_roll_strip10_2
+      name: base_roll_2
       rect:
         serializedVersion: 2
-        x: 232
-        y: 24
-        width: 18
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 08d722025d2db2170800000000000000
-      internalID: 8154843363093413248
+      spriteID: dc16669b9ad145eda6e8032e5015d303
+      internalID: 202000002
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: base_roll_strip10_3
+      name: base_roll_3
       rect:
         serializedVersion: 2
-        x: 328
-        y: 24
-        width: 18
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a97cf8713a0bc1650800000000000000
-      internalID: 6205028601131157402
+      spriteID: f73061e4e09249e8b408e3c14a64a642
+      internalID: 202000003
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: base_roll_strip10_4
+      name: base_roll_4
       rect:
         serializedVersion: 2
-        x: 424
-        y: 24
-        width: 18
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 800dc06e04e80d4a0800000000000000
-      internalID: -6570595446944903160
+      spriteID: b5d2a0671fc748d691034e9cc899a5c8
+      internalID: 202000004
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: base_roll_strip10_5
+      name: base_roll_5
       rect:
         serializedVersion: 2
-        x: 520
-        y: 24
-        width: 18
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 183d28e96acae2320800000000000000
-      internalID: 2535153471880090497
+      spriteID: 3354416bc13949209d478d90d9ad869e
+      internalID: 202000005
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: base_roll_strip10_6
+      name: base_roll_6
       rect:
         serializedVersion: 2
-        x: 618
-        y: 24
-        width: 14
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 576
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 32ed6736737f76de0800000000000000
-      internalID: -1339830546855436765
+      spriteID: b7d04850ac6a40e58bc17611317a5379
+      internalID: 202000006
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: base_roll_strip10_7
+      name: base_roll_7
       rect:
         serializedVersion: 2
-        x: 714
-        y: 24
-        width: 16
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 672
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4d1a2eda021bc2d30800000000000000
-      internalID: 4408092889203253716
+      spriteID: 79ab5f079fdf4b0a96cfd818c2061c9f
+      internalID: 202000007
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: base_roll_strip10_8
+      name: base_roll_8
       rect:
         serializedVersion: 2
-        x: 810
-        y: 24
-        width: 14
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 768
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b8e914073456dc010800000000000000
-      internalID: 1210735215153094283
+      spriteID: 8bf720be0e444b1fbf009e9fd436ce43
+      internalID: 202000008
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: base_roll_strip10_9
+      name: base_roll_9
       rect:
         serializedVersion: 2
-        x: 906
-        y: 24
-        width: 13
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 864
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.45}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 999557c59f7ef22b0800000000000000
-      internalID: -5607007952868910695
+      spriteID: 6df505b52ef94fec9f277138bf6f344b
+      internalID: 202000009
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     outline: []
@@ -362,16 +332,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      base_roll_strip10_0: -6186038201042990286
-      base_roll_strip10_1: 8182832070407239266
-      base_roll_strip10_2: 8154843363093413248
-      base_roll_strip10_3: 6205028601131157402
-      base_roll_strip10_4: -6570595446944903160
-      base_roll_strip10_5: 2535153471880090497
-      base_roll_strip10_6: -1339830546855436765
-      base_roll_strip10_7: 4408092889203253716
-      base_roll_strip10_8: 1210735215153094283
-      base_roll_strip10_9: -5607007952868910695
+      base_roll_0: 202000000
+      base_roll_1: 202000001
+      base_roll_2: 202000002
+      base_roll_3: 202000003
+      base_roll_4: 202000004
+      base_roll_5: 202000005
+      base_roll_6: 202000006
+      base_roll_7: 202000007
+      base_roll_8: 202000008
+      base_roll_9: 202000009
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
