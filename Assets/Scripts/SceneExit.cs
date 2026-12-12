@@ -9,6 +9,42 @@ public sealed class SceneExit : MonoBehaviour
     [SerializeField] private string maxLevelDestinationScene;
     [SerializeField] private SceneFade fade;
 
+    private TextMesh marker;
+    private Transform player;
+
+    private void Start()
+    {
+        player = GameObject.FindGameObjectWithTag("Player")?.transform;
+
+        // A placa acompanha a posição do gatilho configurado na cena.
+        var sign = new GameObject("Placa da saída");
+        sign.transform.SetParent(transform, false);
+        sign.transform.localPosition = new Vector3(0f, 0.85f, 0f);
+        marker = sign.AddComponent<TextMesh>();
+        marker.anchor = TextAnchor.MiddleCenter;
+        marker.fontSize = 48;
+        marker.characterSize = 0.085f;
+        marker.color = new Color(1f, 0.85f, 0.52f);
+        sign.GetComponent<MeshRenderer>().sortingOrder = 100;
+        sign.SetActive(false);
+    }
+
+    private void Update()
+    {
+        if (marker == null || player == null)
+            return;
+
+        bool near = ((Vector2)(player.position - transform.position)).sqrMagnitude < 25f;
+        marker.gameObject.SetActive(near);
+        if (near)
+        {
+            string destination = CurrentDestination();
+            marker.text = destination == maxLevelDestinationScene ? "Arena" :
+                destination == upgradedDestinationScene ? "Caverna profunda" :
+                destination.EndsWith("Primeira cena.unity") ? "Voltar à forja" : "Entrada da caverna";
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D other) => TryExit(other);
 
     private void OnTriggerStay2D(Collider2D other) => TryExit(other);
@@ -21,14 +57,17 @@ public sealed class SceneExit : MonoBehaviour
         Rigidbody2D body = other.attachedRigidbody;
         if (body != null && body.CompareTag("Player") &&
             body.TryGetComponent<Health>(out var health) && health.IsAlive)
-        {
-            bool useUpgradedDestination = !string.IsNullOrEmpty(upgradedDestinationScene) &&
-                OreInventory.PickaxeLevel >= minimumUpgradeLevel;
-            string destination = useUpgradedDestination ? upgradedDestinationScene : destinationScene;
-            if (OreInventory.PickaxeLevel == 3 && !string.IsNullOrEmpty(maxLevelDestinationScene))
-                destination = maxLevelDestinationScene;
+            fade.GoTo(CurrentDestination());
+    }
 
-            fade.GoTo(destination);
-        }
+    private string CurrentDestination()
+    {
+        int level = OreInventory.PickaxeLevel;
+        if (level == 3 && !string.IsNullOrEmpty(maxLevelDestinationScene))
+            return maxLevelDestinationScene;
+
+        return level >= minimumUpgradeLevel && !string.IsNullOrEmpty(upgradedDestinationScene)
+            ? upgradedDestinationScene
+            : destinationScene;
     }
 }

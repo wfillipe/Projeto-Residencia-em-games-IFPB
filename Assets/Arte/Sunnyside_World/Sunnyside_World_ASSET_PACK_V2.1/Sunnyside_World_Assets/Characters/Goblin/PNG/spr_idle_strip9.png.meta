@@ -3,29 +3,29 @@ guid: 45ee1bfb9966e6442a44f91e0401d317
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4030792056451597264
-    second: spr_idle_strip9_0
+      213: 201000000
+    second: Goblin_Idle_0
   - first:
-      213: -5365564782989775432
-    second: spr_idle_strip9_1
+      213: 201000001
+    second: Goblin_Idle_1
   - first:
-      213: 6715623495978055766
-    second: spr_idle_strip9_2
+      213: 201000002
+    second: Goblin_Idle_2
   - first:
-      213: 3774113280150707286
-    second: spr_idle_strip9_3
+      213: 201000003
+    second: Goblin_Idle_3
   - first:
-      213: -4501305681423134738
-    second: spr_idle_strip9_4
+      213: 201000004
+    second: Goblin_Idle_4
   - first:
-      213: -8277829666597408865
-    second: spr_idle_strip9_5
+      213: 201000005
+    second: Goblin_Idle_5
   - first:
-      213: -5244714908019811940
-    second: spr_idle_strip9_6
+      213: 201000006
+    second: Goblin_Idle_6
   - first:
-      213: 6186845273662153763
-    second: spr_idle_strip9_7
+      213: 201000007
+    second: Goblin_Idle_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -58,7 +58,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -72,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 24
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -123,179 +123,179 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spr_idle_strip9_0
+      name: Goblin_Idle_0
       rect:
         serializedVersion: 2
-        x: 38
-        y: 24
-        width: 20
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 03c7cbf0bffbf08c0800000000000000
-      internalID: -4030792056451597264
+      spriteID: b025ba498e2644cea1732bd0cb629938
+      internalID: 201000000
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_idle_strip9_1
+      name: Goblin_Idle_1
       rect:
         serializedVersion: 2
-        x: 134
-        y: 24
-        width: 20
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 96
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8bd6c82024fa985b0800000000000000
-      internalID: -5365564782989775432
+      spriteID: d00a9e8057bb4d8595f78f95f052bd00
+      internalID: 201000001
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_idle_strip9_2
+      name: Goblin_Idle_2
       rect:
         serializedVersion: 2
-        x: 230
-        y: 24
-        width: 20
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 658f90b1dffa23d50800000000000000
-      internalID: 6715623495978055766
+      spriteID: 1073ccf0a90a4b6a80422a8b3f0e4648
+      internalID: 201000002
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_idle_strip9_3
+      name: Goblin_Idle_3
       rect:
         serializedVersion: 2
-        x: 326
-        y: 24
-        width: 20
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 65c977d3808506430800000000000000
-      internalID: 3774113280150707286
+      spriteID: c4858804c180459fbddfafde05d9f8ce
+      internalID: 201000003
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_idle_strip9_4
+      name: Goblin_Idle_4
       rect:
         serializedVersion: 2
-        x: 422
-        y: 24
-        width: 20
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: eef8359e4562881c0800000000000000
-      internalID: -4501305681423134738
+      spriteID: da5affb07ca448f1a1b556c438815dfa
+      internalID: 201000004
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_idle_strip9_5
+      name: Goblin_Idle_5
       rect:
         serializedVersion: 2
-        x: 518
-        y: 24
-        width: 20
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f9f654ba6cd3f1d80800000000000000
-      internalID: -8277829666597408865
+      spriteID: 8c5e51224e6d4459873c1411981872a6
+      internalID: 201000005
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_idle_strip9_6
+      name: Goblin_Idle_6
       rect:
         serializedVersion: 2
-        x: 614
-        y: 24
-        width: 20
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 576
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c99984f24970737b0800000000000000
-      internalID: -5244714908019811940
+      spriteID: 0967653fe11444a8b352eaeec36044f6
+      internalID: 201000006
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_idle_strip9_7
+      name: Goblin_Idle_7
       rect:
         serializedVersion: 2
-        x: 710
-        y: 24
-        width: 20
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 672
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 324efe04ff61cd550800000000000000
-      internalID: 6186845273662153763
+      spriteID: 06c1305ee9124a35b57acaaa78ec44f3
+      internalID: 201000007
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     outline: []
@@ -312,14 +312,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      spr_idle_strip9_0: -4030792056451597264
-      spr_idle_strip9_1: -5365564782989775432
-      spr_idle_strip9_2: 6715623495978055766
-      spr_idle_strip9_3: 3774113280150707286
-      spr_idle_strip9_4: -4501305681423134738
-      spr_idle_strip9_5: -8277829666597408865
-      spr_idle_strip9_6: -5244714908019811940
-      spr_idle_strip9_7: 6186845273662153763
+      Goblin_Idle_0: 201000000
+      Goblin_Idle_1: 201000001
+      Goblin_Idle_2: 201000002
+      Goblin_Idle_3: 201000003
+      Goblin_Idle_4: 201000004
+      Goblin_Idle_5: 201000005
+      Goblin_Idle_6: 201000006
+      Goblin_Idle_7: 201000007
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

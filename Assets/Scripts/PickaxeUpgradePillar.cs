@@ -12,6 +12,10 @@ public sealed class PickaxeUpgradePillar : MonoBehaviour
     [SerializeField] private GameObject prompt;
     [SerializeField] private Text buttonLabel;
     [SerializeField] private Text message;
+    [Header("Áudios da melhoria")]
+    [SerializeField] private AudioSource upgradeAudioSource;
+    [SerializeField] private AudioClip pickaxeUpgradeAudio;
+    [SerializeField] private AudioClip celebrationAudio;
 
     private bool CanInteract => player.IsAlive && Time.timeScale > 0f && !SceneFade.Busy &&
         ((Vector2)(player.transform.position - pillar.position)).sqrMagnitude <= interactionRange * interactionRange;
@@ -28,7 +32,9 @@ public sealed class PickaxeUpgradePillar : MonoBehaviour
             return;
 
         int level = OreInventory.PickaxeLevel;
-        buttonLabel.text = level < 3 ? $"Melhorar picareta para nível {level + 1} [E]" : "Picareta no nível máximo";
+        int required = GameManager.Settings?.OresForUpgrade(level) ?? 3;
+        int collected = Mathf.Min(required, OreInventory.CountForTier(level));
+        buttonLabel.text = level < 3 ? $"Melhorar picareta para nível {level + 1} ({collected}/{required}) [E]" : "Picareta no nível máximo";
         if (Keyboard.current?.eKey.wasPressedThisFrame == true || ClickedPillar())
             Interact();
     }
@@ -71,6 +77,28 @@ public sealed class PickaxeUpgradePillar : MonoBehaviour
         }
 
         OreInventory.Upgrade();
+        GameMenus.Announce(OreInventory.PickaxeLevel == 3
+            ? "Arena liberada. Siga pela saída da forja."
+            : "Picareta amarela liberada. Siga para a próxima caverna.");
+        PlayUpgradeSounds();
         message.text = $"Picareta nível {OreInventory.PickaxeLevel} liberada!";
+    }
+
+    private void PlayUpgradeSounds()
+    {
+        if (upgradeAudioSource == null)
+        {
+            Debug.LogError("AudioSource da melhoria da picareta não foi atribuído!");
+            return;
+        }
+
+        if (pickaxeUpgradeAudio == null || celebrationAudio == null)
+        {
+            Debug.LogError("Os áudios da melhoria da picareta não foram atribuídos!");
+            return;
+        }
+
+        upgradeAudioSource.PlayOneShot(pickaxeUpgradeAudio);
+        upgradeAudioSource.PlayOneShot(celebrationAudio);
     }
 }

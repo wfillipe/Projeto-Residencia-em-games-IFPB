@@ -24,6 +24,14 @@ public sealed class PlayerCombat : MonoBehaviour
     private PlayerAttackDamage attackDamage;
     private CinemachineImpulseSource impulseSource;
 
+    [Header("Áudios da picareta")]
+    [SerializeField] private AudioSource pickaxeAudioSource;
+    [SerializeField] private AudioClip pickaxeSwingAudio;
+    [SerializeField] private AudioClip groundHitAudio;
+    [SerializeField] private AudioClip oreHitAudio;
+    [SerializeField] private AudioClip oreBreakAudio;
+    [SerializeField] private AudioClip attackVoiceAudio;
+
     public bool IsAttacking => attackRequested ||
         (animator != null && animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack"));
 
@@ -40,7 +48,7 @@ public sealed class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
-        if (Time.timeScale == 0f || attackDamage == null || !attackDamage.isActiveAndEnabled || !attackDamage.HasArea || (reaction != null && reaction.IsRecoiling) || (health != null && !health.IsAlive) || !AttackPressed() || !animator.isActiveAndEnabled || IsAttacking)
+        if (Time.timeScale == 0f || movement.IsRolling || attackDamage == null || !attackDamage.isActiveAndEnabled || !attackDamage.HasArea || (reaction != null && reaction.IsRecoiling) || (health != null && !health.IsAlive) || !AttackPressed() || !animator.isActiveAndEnabled || IsAttacking)
             return;
 
         attackDirection = movement.AttackDirection;
@@ -53,6 +61,7 @@ public sealed class PlayerCombat : MonoBehaviour
 
         if (impulseSource != null)
             impulseSource.GenerateImpulse();
+        PlayPickaxeSound(attackVoiceAudio);
     }
 
     private void LateUpdate()
@@ -73,5 +82,45 @@ public sealed class PlayerCombat : MonoBehaviour
         return Keyboard.current?.spaceKey.wasPressedThisFrame == true ||
                Mouse.current?.leftButton.wasPressedThisFrame == true ||
                Gamepad.current?.buttonWest.wasPressedThisFrame == true;
+    }
+
+    internal void PlayGroundHitSound()
+    {
+        PlayPickaxeSound(groundHitAudio);
+    }
+
+    internal void PlayOreHitSound()
+    {
+        PlayPickaxeSound(oreHitAudio);
+    }
+
+    internal void PlayOreBreakSound()
+    {
+        PlayPickaxeSound(oreBreakAudio);
+    }
+
+    public void PlayPickaxeSwingSound()
+    {
+        Debug.Log("Evento de som da picareta foi chamado!");
+        PlayPickaxeSound(pickaxeSwingAudio);
+    }
+
+    private void PlayPickaxeSound(AudioClip clip)
+    {
+        if (pickaxeAudioSource == null)
+        {
+            Debug.LogError("AudioSource da picareta nao foi atribuido!");
+            return;
+        }
+
+        if (clip == null)
+        {
+            Debug.LogError("O AudioClip da picareta nao foi atribuido!");
+            return;
+        }
+
+        Debug.Log("Reproduzindo: " + clip.name);
+
+        pickaxeAudioSource.PlayOneShot(clip);
     }
 }

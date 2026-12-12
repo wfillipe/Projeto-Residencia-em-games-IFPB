@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,7 +12,7 @@ public sealed class PlayerAttackDamage : MonoBehaviour
     [SerializeField] private BoxCollider2D leftAttackArea;
     [SerializeField] private LayerMask hitLayers = ~0;
 
-    // Reutiliza os resultados e impede dano duplicado em alvos com vÃ¡rios colisores.
+    // Reutiliza os resultados e impede dano duplicado em alvos com vários colisores.
     private readonly List<Collider2D> hitColliders = new(8);
     private readonly HashSet<IPickaxeDamageable> hitTargets = new();
 
@@ -51,19 +52,68 @@ public sealed class PlayerAttackDamage : MonoBehaviour
 
         hitApplied = true;
         hitTargets.Clear();
+
+        bool hitSomething = false;
+        bool hitOre = false;
+        bool oreBroken = false;
+
         AttackArea.Collect(activeAttackArea, hitLayers, hitColliders);
+
         foreach (Collider2D hit in hitColliders)
         {
             if (hit == null || hit.attachedRigidbody == body)
                 continue;
 
             var target = hit.GetComponentInParent<IPickaxeDamageable>();
+
             if (target == null || !hitTargets.Add(target))
                 continue;
-            if (target is Health targetHealth)
-                targetHealth.TakeDamage(damage, body.position);
-            else
+
+            if (target is CrystalDeposit deposit)
+            {
+                if (!deposit.isActiveAndEnabled)
+                    continue;
+
+                if (!deposit.CanReceivePickaxeHit)
+                {
+                    if (deposit.Tier != OreInventory.PickaxeLevel)
+                    {
+                        hitSomething = true;
+                        GameMenus.ShowMiningHint(deposit.Tier);
+                    }
+                    continue;
+                }
+
+                hitSomething = true;
+                hitOre = true;
+
+                if (deposit.WillBreakOnNextHit)
+                    oreBroken = true;
+
                 target.TakePickaxeDamage(damage);
+            }
+            else if (target is Health targetHealth)
+            {
+                hitSomething = true;
+                targetHealth.TakeDamage(damage + (PlayerUpgrades.Has(PlayerUpgrades.Upgrade.Damage) ? 1 : 0), body.position);
+            }
+            else
+            {
+                hitSomething = true;
+                target.TakePickaxeDamage(damage);
+            }
+        }
+
+        if (hitOre)
+        {
+            combat.PlayOreHitSound();
+
+            if (oreBroken)
+                combat.PlayOreBreakSound();
+        }
+        else if (!hitSomething)
+        {
+            combat.PlayGroundHitSound();
         }
     }
 

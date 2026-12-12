@@ -16,7 +16,19 @@ public sealed class SkeletonBehaviour : MonoBehaviour
     [SerializeField, Min(0f)] private float moveSpeed = 1.5f;
     [SerializeField, Min(1)] private int attackDamage = 2;
     [SerializeField, Min(0f)] private float attackCooldown = 0.6f;
+    [Header("Áudio de dano")]
+    [SerializeField] private AudioSource damageAudioSource;
+    [SerializeField] private AudioClip damageAudio;
 
+    [SerializeField, Min(0f)] private float attackWindup;
+
+    [SerializeField] private HeartPickup heartDrop;
+    [SerializeField, Range(0, 100)] private int heartDropChance = 70;
+
+    [SerializeField] private HeartPickup goldDrop;
+
+    private float strikeAnimationAt;
+    private Color originalColor;
     private readonly List<Collider2D> hits = new(8);
     private Health health;
     private DamageReaction reaction;
@@ -36,6 +48,15 @@ public sealed class SkeletonBehaviour : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         visual = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+        originalColor = visual.color;
+        if (damageAudioSource == null)
+            damageAudioSource = GetComponent<AudioSource>();
+    }
+
+    private void OnEnable()
+    {
+        if (health != null)
+            health.Damaged += OnDamaged;
     }
 
     private void Start()
@@ -62,6 +83,7 @@ public sealed class SkeletonBehaviour : MonoBehaviour
         if (!health.IsAlive)
         {
             dead = true;
+            visual.color = originalColor;
             body.simulated = false;
             animator.SetBool(IsAttacking, false);
             animator.SetBool(Dead, true);
@@ -70,6 +92,12 @@ public sealed class SkeletonBehaviour : MonoBehaviour
 
         if (attacking)
         {
+            if (Time.time < strikeAnimationAt)
+                return;
+
+            visual.color = originalColor;
+            animator.SetBool(IsAttacking, true);
+
             // O tempo de recuperação começa quando o clipe termina.
             AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
             if (state.IsTag("Attack") && state.normalizedTime >= 1f)
@@ -101,7 +129,11 @@ public sealed class SkeletonBehaviour : MonoBehaviour
                     AttackArea.Aim(attackArea, direction);
                 attacking = true;
                 hitApplied = false;
-                animator.SetBool(IsAttacking, true);
+                strikeAnimationAt = Time.time + attackWindup;
+                if (attackWindup > 0f)
+                    visual.color = new Color(1f, 0.55f, 0.25f, originalColor.a);
+                else
+                    animator.SetBool(IsAttacking, true);
             }
             return;
         }
@@ -131,10 +163,29 @@ public sealed class SkeletonBehaviour : MonoBehaviour
 
     private void OnDisable()
     {
+        if (health != null)
+            health.Damaged -= OnDamaged;
+
+        if (visual != null)
+            visual.color = originalColor;
         if (body != null)
             body.linearVelocity = Vector2.zero;
         if (animator != null)
             animator.speed = 1f;
+    }
+
+    private void OnDamaged()
+    {
+        if (damageAudioSource != null && damageAudio != null)
+            damageAudioSource.PlayOneShot(damageAudio);
+
+        if (health.IsAlive)
+            return;
+
+        if (goldDrop != null)
+            Instantiate(goldDrop, transform.position, Quaternion.identity);
+        if (heartDrop != null && Random.Range(0, 100) < heartDropChance)
+            Instantiate(heartDrop, transform.position + Vector3.right * 0.4f, Quaternion.identity);
     }
 
     private void OnDrawGizmosSelected() => AttackArea.Draw(attackArea);

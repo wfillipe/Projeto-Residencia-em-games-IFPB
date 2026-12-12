@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 114003}
   - component: {fileID: 114004}
   - component: {fileID: 950010}
+  - component: {fileID: 950011}
   m_Layer: 0
   m_Name: Skeleton Boss
   m_TagString: Untagged
@@ -211,7 +212,13 @@ MonoBehaviour:
     m_Bits: 4294967295
   moveSpeed: 1.5
   attackDamage: 4
-  attackCooldown: 0.6
+  attackCooldown: 1.05
+  heartDrop: {fileID: 114100, guid: 4a86da0277024f2db3891ef86e7fb7eb, type: 3}
+  heartDropChance: 70
+  goldDrop: {fileID: 114100, guid: 06b682618b8b4324aa6c856968b9377e, type: 3}
+  attackWindup: 0.45
+  damageAudioSource: {fileID: 950011}
+  damageAudio: {fileID: 8300000, guid: ee018430396cbc44eb3ed0528b43dd0b, type: 3}
 --- !u!1 &100002
 GameObject:
   m_ObjectHideFlags: 0
@@ -299,3 +306,31 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!82 &950011
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100001}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0

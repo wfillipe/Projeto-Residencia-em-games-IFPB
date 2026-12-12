@@ -3,32 +3,32 @@ guid: ea851c623d072c346976be547e113526
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6604041555447442525
-    second: spr_death_strip13_0
+      213: 201000000
+    second: Goblin_Death_0
   - first:
-      213: 8641920505573367349
-    second: spr_death_strip13_1
+      213: 201000001
+    second: Goblin_Death_1
   - first:
-      213: 2021329519687657087
-    second: spr_death_strip13_2
+      213: 201000002
+    second: Goblin_Death_2
   - first:
-      213: 8332424472301570309
-    second: spr_death_strip13_3
+      213: 201000003
+    second: Goblin_Death_3
   - first:
-      213: 1332178034048802191
-    second: spr_death_strip13_4
+      213: 201000004
+    second: Goblin_Death_4
   - first:
-      213: 7694564521820022636
-    second: spr_death_strip13_5
+      213: 201000005
+    second: Goblin_Death_5
   - first:
-      213: -4491722416037339095
-    second: spr_death_strip13_6
+      213: 201000006
+    second: Goblin_Death_6
   - first:
-      213: -1747408223894025686
-    second: spr_death_strip13_7
+      213: 201000007
+    second: Goblin_Death_7
   - first:
-      213: 3843124639649839455
-    second: spr_death_strip13_8
+      213: 201000008
+    second: Goblin_Death_8
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -61,7 +61,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,7 +75,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 24
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -126,201 +126,201 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spr_death_strip13_0
+      name: Goblin_Death_0
       rect:
         serializedVersion: 2
-        x: 37
-        y: 24
-        width: 22
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3a313ade13bb954a0800000000000000
-      internalID: -6604041555447442525
+      spriteID: 43a9da30c05147b0a95d1045b9a368ef
+      internalID: 201000000
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_death_strip13_1
+      name: Goblin_Death_1
       rect:
         serializedVersion: 2
-        x: 134
-        y: 24
-        width: 20
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 96
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 53e5dd7b9e44ee770800000000000000
-      internalID: 8641920505573367349
+      spriteID: 3ee1fe079c204e4e9e266bf9d926ed5f
+      internalID: 201000001
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_death_strip13_2
+      name: Goblin_Death_2
       rect:
         serializedVersion: 2
-        x: 234
-        y: 32
-        width: 13
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f766efa1d743d0c10800000000000000
-      internalID: 2021329519687657087
+      spriteID: ea498f253f0048baa2fbf95138e70158
+      internalID: 201000002
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_death_strip13_3
+      name: Goblin_Death_3
       rect:
         serializedVersion: 2
-        x: 330
-        y: 33
-        width: 13
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5098e4519e7b2a370800000000000000
-      internalID: 8332424472301570309
+      spriteID: da80d98fdbd64b6a8bbb0bfd0b1d3110
+      internalID: 201000003
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_death_strip13_4
+      name: Goblin_Death_4
       rect:
         serializedVersion: 2
-        x: 426
-        y: 32
-        width: 13
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f8d9e012dd8dc7210800000000000000
-      internalID: 1332178034048802191
+      spriteID: b0f24c3b103c417f85d741f14d4be575
+      internalID: 201000004
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_death_strip13_5
+      name: Goblin_Death_5
       rect:
         serializedVersion: 2
-        x: 522
-        y: 24
-        width: 13
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c67e7604aa598ca60800000000000000
-      internalID: 7694564521820022636
+      spriteID: fa0ea250eaa244b48371c04b7af33ee4
+      internalID: 201000005
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_death_strip13_6
+      name: Goblin_Death_6
       rect:
         serializedVersion: 2
-        x: 617
-        y: 24
-        width: 16
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 576
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9206f62c2423aa1c0800000000000000
-      internalID: -4491722416037339095
+      spriteID: f446e0631501406ea02720d55bf91551
+      internalID: 201000006
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_death_strip13_7
+      name: Goblin_Death_7
       rect:
         serializedVersion: 2
-        x: 714
-        y: 27
-        width: 13
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 672
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a2a43318a75ffb7e0800000000000000
-      internalID: -1747408223894025686
+      spriteID: af9296ffcc3c481193805b5178ead29b
+      internalID: 201000007
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_death_strip13_8
+      name: Goblin_Death_8
       rect:
         serializedVersion: 2
-        x: 810
-        y: 24
-        width: 13
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 768
+        y: 0
+        width: 96
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.375}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f5931ed7f75855530800000000000000
-      internalID: 3843124639649839455
+      spriteID: c336438b7bd944348099809ea88a1b2a
+      internalID: 201000008
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     outline: []
@@ -337,15 +337,15 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      spr_death_strip13_0: -6604041555447442525
-      spr_death_strip13_1: 8641920505573367349
-      spr_death_strip13_2: 2021329519687657087
-      spr_death_strip13_3: 8332424472301570309
-      spr_death_strip13_4: 1332178034048802191
-      spr_death_strip13_5: 7694564521820022636
-      spr_death_strip13_6: -4491722416037339095
-      spr_death_strip13_7: -1747408223894025686
-      spr_death_strip13_8: 3843124639649839455
+      Goblin_Death_0: 201000000
+      Goblin_Death_1: 201000001
+      Goblin_Death_2: 201000002
+      Goblin_Death_3: 201000003
+      Goblin_Death_4: 201000004
+      Goblin_Death_5: 201000005
+      Goblin_Death_6: 201000006
+      Goblin_Death_7: 201000007
+      Goblin_Death_8: 201000008
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
