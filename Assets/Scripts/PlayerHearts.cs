@@ -18,7 +18,7 @@ public sealed class PlayerHearts : MonoBehaviour
     {
         if (health == null)
             return;
-        health.Damaged += Refresh;
+        health.Changed += Refresh;
         if (health.IsAlive)
             Refresh();
     }
@@ -26,7 +26,7 @@ public sealed class PlayerHearts : MonoBehaviour
     private void OnDisable()
     {
         if (health != null)
-            health.Damaged -= Refresh;
+            health.Changed -= Refresh;
     }
 
     private void Refresh()

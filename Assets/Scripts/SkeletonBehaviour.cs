@@ -22,6 +22,9 @@ public sealed class SkeletonBehaviour : MonoBehaviour
 
     [SerializeField, Min(0f)] private float attackWindup;
 
+    [SerializeField] private HeartPickup heartDrop;
+    [SerializeField, Range(0, 100)] private int heartDropChance = 70;
+
     private float strikeAnimationAt;
     private Color originalColor;
     private readonly List<Collider2D> hits = new(8);
@@ -78,6 +81,8 @@ public sealed class SkeletonBehaviour : MonoBehaviour
         if (!health.IsAlive)
         {
             dead = true;
+            if (heartDrop != null && Random.Range(0, 100) < heartDropChance)
+                Instantiate(heartDrop, transform.position, Quaternion.identity);
             visual.color = originalColor;
             body.simulated = false;
             animator.SetBool(IsAttacking, false);

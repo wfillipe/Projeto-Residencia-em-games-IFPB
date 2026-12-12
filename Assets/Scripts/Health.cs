@@ -12,6 +12,7 @@ public sealed class Health : MonoBehaviour, IPickaxeDamageable
     public int Max => Mathf.Max(1, maxHealth);
     public bool IsAlive => Current > 0;
     public event Action Damaged;
+    public event Action Changed;
     public event Action<Vector2?> Hit;
 
     private void Awake()
@@ -30,6 +31,17 @@ public sealed class Health : MonoBehaviour, IPickaxeDamageable
         Current = Mathf.Max(0, Current - amount);
         Hit?.Invoke(source);
         Damaged?.Invoke();
+        Changed?.Invoke();
+    }
+
+    public bool TryHeal(int amount)
+    {
+        if (amount <= 0 || !IsAlive || Current >= Max)
+            return false;
+
+        Current += Mathf.Min(amount, Max - Current);
+        Changed?.Invoke();
+        return true;
     }
 
     void IPickaxeDamageable.TakePickaxeDamage(int damage) => TakeDamage(damage);
