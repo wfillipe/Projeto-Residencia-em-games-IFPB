@@ -65,7 +65,7 @@ public sealed class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (Time.timeScale == 0f || (health != null && !health.IsAlive) || (combat != null && combat.IsAttacking))
+        if (Time.timeScale == 0f || (health != null && !health.IsAlive))
         {
             UpdateFootsteps(false);
             return;
@@ -80,6 +80,12 @@ public sealed class PlayerController : MonoBehaviour
             animator.Play(IdleState, 0, 0f);
             if (PlayerUpgrades.Has(PlayerUpgrades.Upgrade.RollPulse) && attackDamage != null)
                 attackDamage.ApplyRollPulse();
+        }
+
+        if (combat != null && combat.IsAttacking)
+        {
+            UpdateFootsteps(false);
+            return;
         }
 
         if (reaction != null && reaction.IsRecoiling)
@@ -104,6 +110,7 @@ public sealed class PlayerController : MonoBehaviour
             if (health != null)
                 health.ProtectUntil(rollUntil);
             SetSpriteFacing(rollDirection.x < 0f);
+            animator.SetBool(IsMoving, false);
             animator.Play(RollState, 0, 0f);
             UpdateFootsteps(false);
             return;
@@ -144,7 +151,7 @@ public sealed class PlayerController : MonoBehaviour
         bool stopped = (health != null && !health.IsAlive) || (combat != null && combat.IsAttacking);
         float speed = moveSpeed * (PlayerUpgrades.Has(PlayerUpgrades.Upgrade.Speed) ? 1.2f : 1f);
         body.linearVelocity = stopped ? Vector2.zero :
-            rolling && Time.time < rollUntil ? rollDirection * (moveSpeed * rollSpeedMultiplier) : direction * speed;
+            rolling ? (Time.time < rollUntil ? rollDirection * (moveSpeed * rollSpeedMultiplier) : Vector2.zero) : direction * speed;
 
         if (health != null && !health.IsAlive)
             animator.SetBool(IsMoving, false);

@@ -3,14 +3,16 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public sealed class PickaxeAppearance : MonoBehaviour
 {
-    private static readonly int Level = Shader.PropertyToID("_PickaxeLevel");
+    [SerializeField] private Sprite goldSprite;
+    [SerializeField] private Sprite cyanSprite;
+
     private SpriteRenderer visual;
-    private MaterialPropertyBlock properties;
+    private Sprite defaultSprite;
 
     private void Awake()
     {
         visual = GetComponent<SpriteRenderer>();
-        properties = new MaterialPropertyBlock();
+        defaultSprite = visual.sprite;
     }
 
     private void OnEnable()
@@ -23,8 +25,11 @@ public sealed class PickaxeAppearance : MonoBehaviour
 
     private void Refresh(int _)
     {
-        visual.GetPropertyBlock(properties);
-        properties.SetFloat(Level, OreInventory.PickaxeLevel);
-        visual.SetPropertyBlock(properties);
+        visual.sprite = OreInventory.PickaxeLevel switch
+        {
+            2 when goldSprite != null => goldSprite,
+            3 when cyanSprite != null => cyanSprite,
+            _ => defaultSprite
+        };
     }
 }
