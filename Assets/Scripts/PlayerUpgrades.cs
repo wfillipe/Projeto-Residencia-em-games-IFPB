@@ -3,9 +3,9 @@ using UnityEngine;
 
 public static class PlayerUpgrades
 {
-    public enum Upgrade { Roll, Damage, Speed }
+    public enum Upgrade { Roll, Damage, Speed, RollPulse, HealingCombo }
 
-    private static readonly bool[] purchased = new bool[3];
+    private static readonly bool[] purchased = new bool[(int)Upgrade.HealingCombo + 1];
     public static int Gold { get; private set; }
     public static event Action Changed;
 
