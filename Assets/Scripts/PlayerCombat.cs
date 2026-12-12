@@ -15,11 +15,13 @@ public sealed class PlayerCombat : MonoBehaviour
 
     private PlayerController movement;
     private Animator animator;
+    private PickaxeSwingVisual pickaxeVisual;
     private Rigidbody2D body;
     private Health health;
     private DamageReaction reaction;
     private Vector2 attackDirection = Vector2.down;
     private bool attackRequested;
+    private float attackRequestExpires;
     private PlayerAttackDamage attackDamage;
 
     [Header("Áudios da picareta")]
@@ -37,6 +39,7 @@ public sealed class PlayerCombat : MonoBehaviour
     {
         movement = GetComponent<PlayerController>();
         animator = GetComponent<Animator>();
+        pickaxeVisual = GetComponentInChildren<PickaxeSwingVisual>();
         body = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
         reaction = GetComponent<DamageReaction>();
@@ -49,19 +52,29 @@ public sealed class PlayerCombat : MonoBehaviour
             return;
 
         attackDirection = movement.AttackDirection;
-        movement.SetSpriteFacing(attackDirection.x < 0f);
+        movement.SetSpriteFacing(attackDirection.x > 0f);
+        pickaxeVisual?.Aim(attackDirection);
         body.linearVelocity = Vector2.zero;
         attackDamage.PrepareAttack(attackDirection);
         animator.SetFloat(AttackFacing, attackDirection.x < 0f ? 3f : attackDirection.x > 0f ? 2f : attackDirection.y > 0f ? 1f : 0f);
         attackRequested = true;
+        attackRequestExpires = Time.time + 0.2f;
         animator.SetTrigger(Attack);
         PlayPickaxeSound(attackVoiceAudio);
     }
 
     private void LateUpdate()
     {
+        if (!attackRequested)
+            return;
+
         if (animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack"))
             attackRequested = false;
+        else if (Time.time >= attackRequestExpires)
+        {
+            attackRequested = false;
+            animator.ResetTrigger(Attack);
+        }
     }
 
     private void OnDisable()

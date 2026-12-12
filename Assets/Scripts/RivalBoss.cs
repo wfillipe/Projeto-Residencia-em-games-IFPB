@@ -37,6 +37,7 @@ public sealed class RivalBoss : MonoBehaviour
     private Health player;
     private PlayerCombat playerCombat;
     private Animator animator;
+    private PickaxeSwingVisual pickaxeVisual;
     private DamageReaction reaction;
     private BoxCollider2D activeArea;
     private State state;
@@ -51,6 +52,7 @@ public sealed class RivalBoss : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
         animator = GetComponent<Animator>();
+        pickaxeVisual = GetComponentInChildren<PickaxeSwingVisual>();
         reaction = GetComponent<DamageReaction>();
         bodyColor = bodySprite.color;
     }
@@ -159,7 +161,8 @@ public sealed class RivalBoss : MonoBehaviour
             AttackArea.Aim(activeArea, direction);
             animator.SetFloat(AttackFacing, direction.x < 0f ? 3f : direction.x > 0f ? 2f : direction.y > 0f ? 1f : 0f);
             SetMovementFacing(direction);
-            SetFlip(direction.x < 0f);
+            SetFlip(direction.x > 0f);
+            pickaxeVisual?.Aim(direction);
             bodySprite.color = new Color(1f, 0.62f, 0.38f);
             hitApplied = false;
             state = State.Windup;
