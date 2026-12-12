@@ -582,6 +582,7 @@ MonoBehaviour:
   damageSource: {fileID: 366929067575068714}
   walkingAudio: {fileID: 8300000, guid: d66ce586353cd104fa2a0bff4704f0de, type: 3}
   damageAudio: {fileID: 8300000, guid: 68c97a47395ecf6438e169540b4d83cf, type: 3}
+  deathAudio: {fileID: 8300000, guid: 2a9e5bf7a452f1e4d9a2df8e0aeff07d, type: 3}
 --- !u!114 &7794102518072927972
 MonoBehaviour:
   m_ObjectHideFlags: 0

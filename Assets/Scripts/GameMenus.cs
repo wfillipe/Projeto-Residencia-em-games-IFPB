@@ -15,6 +15,11 @@ public sealed class GameMenus : MonoBehaviour
     [SerializeField] private GameObject pauseSelection;
     [SerializeField] private GameObject deathSelection;
 
+    [Header("Áudios do menu")]
+    [SerializeField] private AudioSource menuMusicSource;
+    [SerializeField] private AudioClip menuMusicAudio;
+    [SerializeField] private AudioClip buttonClickAudio;
+
     [Header("Desfecho da arena")]
     [SerializeField] private Health bossHealth;
     [SerializeField] private CanvasGroup endingPanel;
@@ -33,6 +38,14 @@ public sealed class GameMenus : MonoBehaviour
         Time.timeScale = 1f;
         if (playerHealth != null)
             playerAnimator = playerHealth.GetComponent<Animator>();
+
+        if (menuMusicSource != null && menuMusicAudio != null)
+        {
+            menuMusicSource.clip = menuMusicAudio;
+            menuMusicSource.loop = true;
+            menuMusicSource.volume = 0.35f;
+            menuMusicSource.Play();
+        }
     }
 
     private void OnEnable()
@@ -172,6 +185,27 @@ public sealed class GameMenus : MonoBehaviour
         if (resetProgress)
             OreInventory.Reset();
         Time.timeScale = 1f;
+        if (buttonClickAudio != null)
+        {
+            PlayButtonClick();
+            StartCoroutine(LoadAfterButtonClick(sceneIndex));
+        }
+        else
+            SceneManager.LoadScene(sceneIndex);
+    }
+
+    private void PlayButtonClick()
+    {
+        if (menuMusicSource != null)
+            menuMusicSource.Stop();
+
+        Vector3 position = Camera.main != null ? Camera.main.transform.position : Vector3.zero;
+        AudioSource.PlayClipAtPoint(buttonClickAudio, position);
+    }
+
+    private IEnumerator LoadAfterButtonClick(int sceneIndex)
+    {
+        yield return new WaitForSecondsRealtime(buttonClickAudio.length);
         SceneManager.LoadScene(sceneIndex);
     }
 

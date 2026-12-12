@@ -221,6 +221,9 @@ MonoBehaviour:
   deathTitle: {fileID: 0}
   endingFadeDuration: 0.9
   endingHoldDuration: 2
+  menuMusicSource: {fileID: 1655583032}
+  menuMusicAudio: {fileID: 8300000, guid: fb6032150f2ce21419a5b4c05f91d47b, type: 3}
+  buttonClickAudio: {fileID: 8300000, guid: 57c4d453fddb45e4ba6530c447be1c1a, type: 3}
 --- !u!1 &950100
 GameObject:
   m_ObjectHideFlags: 0
@@ -716,6 +719,7 @@ GameObject:
   - component: {fileID: 1655583030}
   - component: {fileID: 1655583029}
   - component: {fileID: 1655583028}
+  - component: {fileID: 1655583032}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -841,6 +845,34 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1655583032
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1655583027}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: fb6032150f2ce21419a5b4c05f91d47b, type: 3}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.35
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

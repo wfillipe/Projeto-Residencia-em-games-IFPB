@@ -20,6 +20,7 @@ public sealed class PlayerController : MonoBehaviour
     [SerializeField] private AudioSource damageSource;
     [SerializeField] private AudioClip walkingAudio;
     [SerializeField] private AudioClip damageAudio;
+    [SerializeField] private AudioClip deathAudio;
 
     private Rigidbody2D body;
     private Animator animator;
@@ -129,7 +130,7 @@ public sealed class PlayerController : MonoBehaviour
     private void PlayDamageSound()
     {
         if (damageSource != null && damageAudio != null)
-            damageSource.PlayOneShot(damageAudio);
+            damageSource.PlayOneShot(health != null && !health.IsAlive && deathAudio != null ? deathAudio : damageAudio);
     }
 
     private void OnDisable()

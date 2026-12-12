@@ -1079,6 +1079,7 @@ MonoBehaviour:
   deathTitle: {fileID: 0}
   endingFadeDuration: 0.9
   endingHoldDuration: 2
+  buttonClickAudio: {fileID: 8300000, guid: 57c4d453fddb45e4ba6530c447be1c1a, type: 3}
 --- !u!1 &950100
 GameObject:
   m_ObjectHideFlags: 0
