@@ -29,6 +29,7 @@ public sealed class PlayerController : MonoBehaviour
     private PlayerCombat combat;
     private Health health;
     private DamageReaction reaction;
+    private PlayerAttackDamage attackDamage;
     private bool lastMovementFlip;
 
     [SerializeField, Min(1f)] private float rollSpeedMultiplier = 2.6f;
@@ -53,6 +54,7 @@ public sealed class PlayerController : MonoBehaviour
         combat = GetComponent<PlayerCombat>();
         health = GetComponent<Health>();
         reaction = GetComponent<DamageReaction>();
+        attackDamage = GetComponent<PlayerAttackDamage>();
     }
 
     private void OnEnable()
@@ -76,6 +78,8 @@ public sealed class PlayerController : MonoBehaviour
 
             rolling = false;
             animator.Play(IdleState, 0, 0f);
+            if (PlayerUpgrades.Has(PlayerUpgrades.Upgrade.RollPulse) && attackDamage != null)
+                attackDamage.ApplyRollPulse();
         }
 
         if (reaction != null && reaction.IsRecoiling)

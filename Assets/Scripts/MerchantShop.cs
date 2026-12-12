@@ -14,6 +14,9 @@ public sealed class MerchantShop : MonoBehaviour
     [SerializeField, Min(1)] private int damagePrice = 5;
     [SerializeField, Min(1)] private int speedPrice = 3;
 
+    [SerializeField, Min(1)] private int rollPulsePrice = 4;
+    [SerializeField, Min(1)] private int healingComboPrice = 5;
+
     public bool IsOpen => panel.activeSelf;
 
     private void Update()
@@ -51,6 +54,21 @@ public sealed class MerchantShop : MonoBehaviour
     public void BuyDamage() => Buy(PlayerUpgrades.Upgrade.Damage, damagePrice);
     public void BuySpeed() => Buy(PlayerUpgrades.Upgrade.Speed, speedPrice);
 
+    public void BuyRollPulse()
+    {
+        if (!IsOpen)
+            return;
+
+        if (!PlayerUpgrades.Has(PlayerUpgrades.Upgrade.Roll))
+        {
+            balance.text = "Compre o Rolamento primeiro.";
+            return;
+        }
+        Buy(PlayerUpgrades.Upgrade.RollPulse, rollPulsePrice);
+    }
+
+    public void BuyHealingCombo() => Buy(PlayerUpgrades.Upgrade.HealingCombo, healingComboPrice);
+
     private void Buy(PlayerUpgrades.Upgrade upgrade, int price)
     {
         if (!IsOpen)
@@ -73,6 +91,8 @@ public sealed class MerchantShop : MonoBehaviour
         SetOffer(PlayerUpgrades.Upgrade.Roll, "Rolamento · Shift / B", rollPrice);
         SetOffer(PlayerUpgrades.Upgrade.Damage, "+1 de dano", damagePrice);
         SetOffer(PlayerUpgrades.Upgrade.Speed, "+20% de velocidade", speedPrice);
+        SetOffer(PlayerUpgrades.Upgrade.RollPulse, "Onda de esquiva (+1 dano)", rollPulsePrice);
+        SetOffer(PlayerUpgrades.Upgrade.HealingCombo, "Fôlego (+1 vida a cada 3 golpes)", healingComboPrice);
     }
 
     private void SetOffer(PlayerUpgrades.Upgrade upgrade, string title, int price)
