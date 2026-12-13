@@ -25,6 +25,7 @@ public sealed class DamageReaction : MonoBehaviour
     {
         health = GetComponent<Health>();
         body = GetComponent<Rigidbody2D>();
+        renderers ??= System.Array.Empty<SpriteRenderer>();
         originalMaterials = new Material[renderers.Length];
     }
 

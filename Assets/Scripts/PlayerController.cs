@@ -181,8 +181,9 @@ public sealed class PlayerController : MonoBehaviour
     // Reproduz o gemido quando o personagem recebe dano.
     private void PlayDamageSound()
     {
-        if (damageSource != null && damageAudio != null)
-            damageSource.PlayOneShot(health != null && !health.IsAlive && deathAudio != null ? deathAudio : damageAudio);
+        AudioClip clip = health != null && !health.IsAlive && deathAudio != null ? deathAudio : damageAudio;
+        if (damageSource != null && clip != null)
+            damageSource.PlayOneShot(clip);
     }
 
     private void OnDisable()

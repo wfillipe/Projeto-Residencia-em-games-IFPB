@@ -33,6 +33,10 @@ public sealed class HealthBar : MonoBehaviour
             bar = new GameObject("Health Bar");
             bar.transform.SetParent(transform, false);
             bar.transform.localPosition = offset;
+            Vector3 parentScale = transform.lossyScale;
+            float invX = Mathf.Abs(parentScale.x) > 0.001f ? 1f / Mathf.Abs(parentScale.x) : 1f;
+            float invY = Mathf.Abs(parentScale.y) > 0.001f ? 1f / Mathf.Abs(parentScale.y) : 1f;
+            bar.transform.localScale = new Vector3(invX, invY, 1f);
             Transform background = AddPart("Background", new Color32(38, 27, 31, 255), 100);
             background.localScale = new Vector3(width + 0.08f, 0.16f, 1f);
             fill = AddPart("Fill", new Color32(225, 69, 67, 255), 101);

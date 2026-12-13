@@ -17,16 +17,21 @@ public sealed class PickaxeUpgradePillar : MonoBehaviour
     [SerializeField] private AudioClip pickaxeUpgradeAudio;
     [SerializeField] private AudioClip celebrationAudio;
 
-    private bool CanInteract => player.IsAlive && Time.timeScale > 0f && !SceneFade.Busy &&
+    private static int consumedClickFrame = -1;
+
+    internal static bool ConsumedClickThisFrame => consumedClickFrame == Time.frameCount;
+
+    private bool CanInteract => player != null && pillar != null && player.IsAlive && Time.timeScale > 0f && !SceneFade.Busy &&
         ((Vector2)(player.transform.position - pillar.position)).sqrMagnitude <= interactionRange * interactionRange;
 
     private void Update()
     {
         bool near = CanInteract;
-        if (prompt.activeSelf != near)
+        if (prompt != null && prompt.activeSelf != near)
         {
             prompt.SetActive(near);
-            message.text = "";
+            if (message != null)
+                message.text = "";
         }
         if (!near)
             return;
@@ -34,15 +39,23 @@ public sealed class PickaxeUpgradePillar : MonoBehaviour
         int level = OreInventory.PickaxeLevel;
         int required = GameManager.Settings?.OresForUpgrade(level) ?? 3;
         int collected = Mathf.Min(required, OreInventory.CountForTier(level));
-        buttonLabel.text = level < 3 ? $"Melhorar picareta para nível {level + 1} ({collected}/{required}) [E]" : "Picareta no nível máximo";
-        if (Keyboard.current?.eKey.wasPressedThisFrame == true || ClickedPillar())
+        if (buttonLabel != null)
+            buttonLabel.text = level < 3 ? $"Melhorar picareta para nível {level + 1} ({collected}/{required}) [E / Y]" : "Picareta no nível máximo";
+
+        bool clicked = ClickedPillar();
+        if (clicked)
+            consumedClickFrame = Time.frameCount;
+
+        if (Keyboard.current?.eKey.wasPressedThisFrame == true ||
+            Gamepad.current?.buttonNorth.wasPressedThisFrame == true ||
+            clicked)
             Interact();
     }
 
     private bool ClickedPillar()
     {
         var mouse = Mouse.current;
-        if (mouse == null || !mouse.leftButton.wasPressedThisFrame ||
+        if (worldCamera == null || mouse == null || !mouse.leftButton.wasPressedThisFrame ||
             EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return false;
 

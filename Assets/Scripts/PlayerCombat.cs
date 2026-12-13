@@ -48,7 +48,7 @@ public sealed class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
-        if (Time.timeScale == 0f || movement.IsRolling || attackDamage == null || !attackDamage.isActiveAndEnabled || !attackDamage.HasArea || (reaction != null && reaction.IsRecoiling) || (health != null && !health.IsAlive) || !AttackPressed() || !animator.isActiveAndEnabled || IsAttacking)
+        if (Time.timeScale == 0f || movement.IsRolling || PickaxeUpgradePillar.ConsumedClickThisFrame || attackDamage == null || !attackDamage.isActiveAndEnabled || !attackDamage.HasArea || (reaction != null && reaction.IsRecoiling) || (health != null && !health.IsAlive) || !AttackPressed() || !animator.isActiveAndEnabled || IsAttacking)
             return;
 
         attackDirection = movement.AttackDirection;
@@ -68,7 +68,9 @@ public sealed class PlayerCombat : MonoBehaviour
         if (!attackRequested)
             return;
 
-        if (animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack"))
+        if (animator.GetCurrentAnimatorStateInfo(0).IsTag("Attack") ||
+            (health != null && !health.IsAlive) ||
+            (reaction != null && reaction.IsRecoiling))
             attackRequested = false;
         else if (Time.time >= attackRequestExpires)
         {
@@ -108,7 +110,6 @@ public sealed class PlayerCombat : MonoBehaviour
 
     public void PlayPickaxeSwingSound()
     {
-        Debug.Log("Evento de som da picareta foi chamado!");
         PlayPickaxeSound(pickaxeSwingAudio);
     }
 
@@ -116,17 +117,15 @@ public sealed class PlayerCombat : MonoBehaviour
     {
         if (pickaxeAudioSource == null)
         {
-            Debug.LogError("AudioSource da picareta nao foi atribuido!");
+            Debug.LogError("AudioSource da picareta nao foi atribuido!", this);
             return;
         }
 
         if (clip == null)
         {
-            Debug.LogError("O AudioClip da picareta nao foi atribuido!");
+            Debug.LogError("O AudioClip da picareta nao foi atribuido!", this);
             return;
         }
-
-        Debug.Log("Reproduzindo: " + clip.name);
 
         pickaxeAudioSource.PlayOneShot(clip);
     }

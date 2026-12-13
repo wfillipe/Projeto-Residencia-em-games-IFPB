@@ -40,6 +40,7 @@ public sealed class GameMenus : MonoBehaviour
     private float nextMiningHint;
     private bool returnHintShown;
     [SerializeField] private MerchantShop shop;
+    [SerializeField] private InventoryMenu inventory;
 
     private Animator playerAnimator;
     private bool ending;
@@ -65,6 +66,9 @@ public sealed class GameMenus : MonoBehaviour
 
     private void Start()
     {
+        if (inventory == null)
+            inventory = FindAnyObjectByType<InventoryMenu>(FindObjectsInactive.Include);
+
         if (!string.IsNullOrEmpty(initialObjective))
         {
             bool shouldReturn = initialObjective.Contains("{0}") && HasUpgradeMaterials();
@@ -156,7 +160,9 @@ public sealed class GameMenus : MonoBehaviour
     {
         if (objectives != null)
             objectives.gameObject.SetActive(Time.unscaledTime < objectiveUntil &&
-                !dying && !ending && !changingScene && (pausePanel == null || !pausePanel.activeSelf));
+                !dying && !ending && !changingScene &&
+                (pausePanel == null || !pausePanel.activeSelf) &&
+                (inventory == null || !inventory.IsOpen));
 
         if (changingScene || ending || SceneFade.Busy)
             return;
@@ -177,7 +183,9 @@ public sealed class GameMenus : MonoBehaviour
         if (pausePanel != null && (Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
                                    Gamepad.current?.startButton.wasPressedThisFrame == true))
         {
-            if (shop != null && shop.IsOpen)
+            if (inventory != null && inventory.IsOpen)
+                inventory.Close();
+            else if (shop != null && shop.IsOpen)
                 shop.Close();
             else if (pausePanel.activeSelf)
                 Resume();
@@ -196,6 +204,8 @@ public sealed class GameMenus : MonoBehaviour
             return;
 
         dying = true;
+        if (inventory != null)
+            inventory.Close();
         if (shop != null)
             shop.Close();
         if (pausePanel != null)

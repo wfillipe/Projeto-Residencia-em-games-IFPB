@@ -8,7 +8,16 @@ public sealed class SceneMusicFade : MonoBehaviour
 
     private IEnumerator Start()
     {
+        if (music == null)
+            yield break;
+
         float targetVolume = music.volume;
+        if (fadeSeconds <= 0f)
+        {
+            music.Play();
+            yield break;
+        }
+
         music.volume = 0f;
         music.Play();
 

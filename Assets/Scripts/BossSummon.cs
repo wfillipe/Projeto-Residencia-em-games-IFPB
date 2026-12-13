@@ -10,13 +10,21 @@ public sealed class BossSummon : MonoBehaviour
 
     private bool summoned;
 
-    private void OnEnable() => bossHealth.Damaged += CheckHealth;
+    private void OnEnable()
+    {
+        if (bossHealth != null)
+            bossHealth.Damaged += CheckHealth;
+    }
 
-    private void OnDisable() => bossHealth.Damaged -= CheckHealth;
+    private void OnDisable()
+    {
+        if (bossHealth != null)
+            bossHealth.Damaged -= CheckHealth;
+    }
 
     private void CheckHealth()
     {
-        if (summoned || !bossHealth.IsAlive || bossHealth.Current > bossHealth.Max * 0.5f)
+        if (summoned || bossHealth == null || !bossHealth.IsAlive || bossHealth.Current > bossHealth.Max * 0.5f)
             return;
 
         summoned = true;
@@ -30,7 +38,7 @@ public sealed class BossSummon : MonoBehaviour
     private IEnumerator ActivateReinforcements()
     {
         yield return new WaitForSeconds(summonDelay);
-        if (bossHealth.IsAlive)
+        if (bossHealth != null && bossHealth.IsAlive && reinforcements != null)
             reinforcements.SetActive(true);
     }
 }
