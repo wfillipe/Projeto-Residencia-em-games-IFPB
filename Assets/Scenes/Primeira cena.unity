@@ -5452,6 +5452,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneMusicFade
   music: {fileID: 976001}
   fadeSeconds: 2.4
+  ambienceAudio: {fileID: 8300000, guid: b82ffd941d87e2f5c8dfc365b4b04d51, type: 3}
+  ambienceVolume: 0.6
 --- !u!1001 &16764242
 PrefabInstance:
   m_ObjectHideFlags: 0
