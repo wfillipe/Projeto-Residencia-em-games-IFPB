@@ -3825,7 +3825,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 114100, guid: c51c779f7d86444ba811e474174b9681, type: 3}
       propertyPath: depositId
-      value: level2-crystal-01
+      value: level2-crystal-03
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: c51c779f7d86444ba811e474174b9681, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8174,7 +8174,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 114100, guid: c51c779f7d86444ba811e474174b9681, type: 3}
       propertyPath: depositId
-      value: level2-crystal-01
+      value: level2-crystal-05
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: c51c779f7d86444ba811e474174b9681, type: 3}
       propertyPath: m_LocalPosition.x
@@ -58720,7 +58720,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 114100, guid: c51c779f7d86444ba811e474174b9681, type: 3}
       propertyPath: depositId
-      value: level2-crystal-01
+      value: level2-crystal-06
       objectReference: {fileID: 0}
     - target: {fileID: 400100, guid: c51c779f7d86444ba811e474174b9681, type: 3}
       propertyPath: m_LocalPosition.x

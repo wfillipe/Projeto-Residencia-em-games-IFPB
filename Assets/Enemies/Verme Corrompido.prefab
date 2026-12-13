@@ -211,7 +211,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   moveSpeed: 1.5
-  attackDamage: 4
+  attackDamage: 2
   attackCooldown: 1.05
   heartDrop: {fileID: 114100, guid: 4a86da0277024f2db3891ef86e7fb7eb, type: 3}
   heartDropChance: 70
@@ -219,6 +219,8 @@ MonoBehaviour:
   attackWindup: 0.45
   damageAudioSource: {fileID: 950011}
   damageAudio: {fileID: 8300000, guid: ee018430396cbc44eb3ed0528b43dd0b, type: 3}
+  voiceAudioSource: {fileID: 950011}
+  voiceAudio: {fileID: 8300000, guid: ddba763fa24cc0a4aaf9da2327beb8ba, type: 3}
 --- !u!1 &100002
 GameObject:
   m_ObjectHideFlags: 0

@@ -55,9 +55,10 @@ public sealed class GameMenus : MonoBehaviour
         if (playerHealth != null)
             playerAnimator = playerHealth.GetComponent<Animator>();
 
-        if (menuMusicSource != null && menuMusicAudio != null)
+        if (menuMusicSource != null)
         {
-            menuMusicSource.clip = menuMusicAudio;
+            if (menuMusicAudio != null)
+                menuMusicSource.clip = menuMusicAudio;
             menuMusicSource.loop = true;
             menuMusicSource.volume = 0.35f;
             menuMusicSource.Play();

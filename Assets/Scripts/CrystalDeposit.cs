@@ -5,7 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
 public sealed class CrystalDeposit : MonoBehaviour, IPickaxeDamageable
 {
-    [SerializeField, Range(1, 3), Tooltip("Nível exato da picareta para minerar este cristal.")]
+    [SerializeField, Range(1, 3), Tooltip("Nível mínimo da picareta para minerar este cristal.")]
     private int tier = 1;
     [SerializeField, HideInInspector] private string depositId;
     [SerializeField, Min(1)] private int hitsToMine = 2;
@@ -124,7 +124,7 @@ public sealed class CrystalDeposit : MonoBehaviour, IPickaxeDamageable
 
     public void TakePickaxeDamage(int damage)
     {
-        if (!isActiveAndEnabled || hitsRemaining <= 0 || damage <= 0 || OreInventory.PickaxeLevel != tier)
+        if (!isActiveAndEnabled || hitsRemaining <= 0 || damage <= 0 || OreInventory.PickaxeLevel < tier)
             return;
 
         // Mineração conta golpes da picareta. Cada golpe vale um acerto.
@@ -169,7 +169,7 @@ public sealed class CrystalDeposit : MonoBehaviour, IPickaxeDamageable
     internal bool CanReceivePickaxeHit =>
         isActiveAndEnabled &&
         hitsRemaining > 0 &&
-        OreInventory.PickaxeLevel == tier;
+        OreInventory.PickaxeLevel >= tier;
 
     internal bool WillBreakOnNextHit => hitsRemaining <= 1;
 }

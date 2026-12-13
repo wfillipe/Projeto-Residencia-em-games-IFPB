@@ -99,7 +99,7 @@ public sealed class PlayerAttackDamage : MonoBehaviour
 
                 if (!deposit.CanReceivePickaxeHit)
                 {
-                    if (deposit.Tier != OreInventory.PickaxeLevel)
+                    if (deposit.Tier > OreInventory.PickaxeLevel)
                     {
                         hitSomething = true;
                         GameMenus.ShowMiningHint(deposit.Tier);

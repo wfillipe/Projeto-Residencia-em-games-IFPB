@@ -216,7 +216,7 @@ MonoBehaviour:
   pauseSelection: {fileID: 0}
   deathSelection: {fileID: 0}
   menuMusicSource: {fileID: 1655583032}
-  menuMusicAudio: {fileID: 8300000, guid: fb6032150f2ce21419a5b4c05f91d47b, type: 3}
+  menuMusicAudio: {fileID: 8300000, guid: c6b449b93d41c714b9c42b118e9418da, type: 3}
   buttonClickAudio: {fileID: 8300000, guid: 57c4d453fddb45e4ba6530c447be1c1a, type: 3}
   bossHealth: {fileID: 0}
   endingPanel: {fileID: 0}
@@ -1578,8 +1578,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: fb6032150f2ce21419a5b4c05f91d47b, type: 3}
-  m_PlayOnAwake: 0
+  m_Resource: {fileID: 8300000, guid: c6b449b93d41c714b9c42b118e9418da, type: 3}
+  m_PlayOnAwake: 1
   m_Volume: 0.35
   m_Pitch: 1
   Loop: 1

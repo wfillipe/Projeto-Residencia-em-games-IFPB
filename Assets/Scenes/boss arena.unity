@@ -3491,7 +3491,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bossHealth: {fileID: 953101}
   reinforcements: {fileID: 967010}
-  roar: {fileID: 8300000, guid: 52cfbbbec12c49318229ba41990e73c0, type: 3}
+  roar: {fileID: 8300000, guid: c9166747982346c4d9bd9721cda2f299, type: 3}
   summonDelay: 0.65
 --- !u!1 &967010
 GameObject:

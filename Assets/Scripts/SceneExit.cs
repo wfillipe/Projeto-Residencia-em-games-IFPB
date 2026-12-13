@@ -21,13 +21,16 @@ public sealed class SceneExit : MonoBehaviour
         // A placa acompanha a posição do gatilho configurado na cena.
         var sign = new GameObject("Placa da saída");
         sign.transform.SetParent(transform, false);
-        sign.transform.localPosition = new Vector3(0f, 0.85f, 0f);
+        sign.transform.localPosition = new Vector3(0f, 1.2f, -0.05f);
         marker = sign.AddComponent<TextMesh>();
         marker.anchor = TextAnchor.MiddleCenter;
+        marker.alignment = TextAlignment.Center;
         marker.fontSize = 48;
         marker.characterSize = 0.085f;
         marker.color = new Color(1f, 0.85f, 0.52f);
-        sign.GetComponent<MeshRenderer>().sortingOrder = 100;
+        var markerRenderer = sign.GetComponent<MeshRenderer>();
+        markerRenderer.sortingLayerName = "Foreground";
+        markerRenderer.sortingOrder = 100;
         sign.SetActive(false);
     }
 

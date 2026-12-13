@@ -5115,7 +5115,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4341801322960414545
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5675,7 +5675,6 @@ MonoBehaviour:
   crystalCounts:
   - {fileID: 331832621595116980}
   - {fileID: 5110496854548980730}
-  - {fileID: 6788002821063632960}
   totalOresLabel: {fileID: 8471021107038113464}
   upgradeBackgrounds:
   - {fileID: 2087406462066606167}
