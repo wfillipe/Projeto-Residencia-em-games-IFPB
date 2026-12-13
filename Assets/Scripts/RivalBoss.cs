@@ -26,6 +26,9 @@ public sealed class RivalBoss : MonoBehaviour
     [SerializeField] private BoxCollider2D leftArea;
     [SerializeField] private AudioSource swingSource;
     [SerializeField] private AudioClip swingSound;
+    [Header("Áudio de dano")]
+    [SerializeField] private AudioSource damageAudioSource;
+    [SerializeField] private AudioClip damageAudio;
 
     [SerializeField] private HeartPickup goldDrop;
     [SerializeField] private HeartPickup heartDrop;
@@ -54,7 +57,39 @@ public sealed class RivalBoss : MonoBehaviour
         animator = GetComponent<Animator>();
         pickaxeVisual = GetComponentInChildren<PickaxeSwingVisual>();
         reaction = GetComponent<DamageReaction>();
-        bodyColor = bodySprite.color;
+        if (bodySprite != null)
+            bodyColor = bodySprite.color;
+        if (damageAudioSource == null)
+            damageAudioSource = swingSource != null ? swingSource : GetComponent<AudioSource>();
+    }
+
+    private void OnEnable()
+    {
+        if (health != null)
+            health.Damaged += OnDamaged;
+    }
+
+    private void OnDisable()
+    {
+        if (health != null)
+            health.Damaged -= OnDamaged;
+        if (bodySprite != null)
+            bodySprite.color = bodyColor;
+        if (body != null)
+            body.linearVelocity = Vector2.zero;
+        if (animator != null)
+            animator.speed = 1f;
+    }
+
+    private void Update()
+    {
+        animator.speed = reaction != null && reaction.IsRecoiling ? 0f : 1f;
+    }
+
+    private void OnDamaged()
+    {
+        if (damageAudioSource != null && damageAudio != null)
+            damageAudioSource.PlayOneShot(damageAudio);
     }
 
     private void Start()
@@ -186,8 +221,10 @@ public sealed class RivalBoss : MonoBehaviour
 
     private void SetFlip(bool flip)
     {
-        bodySprite.flipX = flip;
-        hairSprite.flipX = flip;
+        if (bodySprite != null)
+            bodySprite.flipX = flip;
+        if (hairSprite != null)
+            hairSprite.flipX = flip;
     }
 
     private void BeginRecovery(float duration)

@@ -44,7 +44,7 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: 'Ground Details '
+  - name: Ground Details
     uniqueID: 1486871217
     locked: 0
   - name: Y-Sort

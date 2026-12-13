@@ -13,6 +13,14 @@ public sealed class CrystalDeposit : MonoBehaviour, IPickaxeDamageable
     [SerializeField, Min(0.01f)] private float flashDuration = 0.12f;
     [SerializeField] private Material flashMaterial;
 
+    [Header("Indicador de mineração")]
+    [SerializeField] private Transform indicator;
+    [SerializeField] private Sprite mineableIndicatorSprite;
+    [SerializeField, Min(0f)] private float indicatorWorldOffsetY = 0.32f;
+    [SerializeField, Min(0.1f)] private float indicatorWorldScale = 5.33f;
+    [SerializeField, Min(0f)] private float indicatorBobAmplitude = 0.06f;
+    [SerializeField, Min(0f)] private float indicatorBobSpeed = 4.2f;
+
     public int Tier => tier;
 
     private SpriteRenderer visual;
@@ -21,6 +29,10 @@ public sealed class CrystalDeposit : MonoBehaviour, IPickaxeDamageable
     private Coroutine flash;
     private int hitsRemaining;
     private string runtimeDepositId;
+    private Transform indicatorTransform;
+    private SpriteRenderer indicatorRenderer;
+    private Vector3 indicatorBaseLocalPos;
+    private float indicatorPhase;
 
     private void Awake()
     {
@@ -31,7 +43,73 @@ public sealed class CrystalDeposit : MonoBehaviour, IPickaxeDamageable
         gameObject.tag = $"OreTier{tier}";
         runtimeDepositId = BuildDepositId();
         if (OreInventory.WasMined(runtimeDepositId))
+        {
             gameObject.SetActive(false);
+            return;
+        }
+
+        CreateIndicator();
+    }
+
+    private void OnEnable()
+    {
+        OreInventory.Changed += OnInventoryChanged;
+        RefreshIndicator();
+    }
+
+    private void Update()
+    {
+        if (indicatorTransform == null || !indicatorTransform.gameObject.activeSelf || indicatorBobAmplitude <= 0f)
+            return;
+
+        float scaleY = Mathf.Abs(transform.lossyScale.y);
+        float invY = scaleY > 0.001f ? 1f / scaleY : 1f;
+        float bob = Mathf.Sin((Time.time + indicatorPhase) * indicatorBobSpeed) * indicatorBobAmplitude * invY;
+        indicatorTransform.localPosition = indicatorBaseLocalPos + new Vector3(0f, bob, 0f);
+    }
+
+    private void CreateIndicator()
+    {
+        indicatorPhase = (transform.position.x * 0.7f + transform.position.y * 1.1f);
+
+        if (indicator != null)
+        {
+            indicatorTransform = indicator;
+            indicatorBaseLocalPos = indicatorTransform.localPosition;
+            indicatorRenderer = indicatorTransform.GetComponent<SpriteRenderer>();
+            return;
+        }
+
+        if (mineableIndicatorSprite == null || indicatorTransform != null)
+            return;
+
+        var marker = new GameObject("Indicador Mineravel");
+        indicatorTransform = marker.transform;
+        indicatorTransform.SetParent(transform, false);
+
+        Vector3 parentScale = transform.lossyScale;
+        float invX = Mathf.Abs(parentScale.x) > 0.001f ? 1f / Mathf.Abs(parentScale.x) : 1f;
+        float invY = Mathf.Abs(parentScale.y) > 0.001f ? 1f / Mathf.Abs(parentScale.y) : 1f;
+        indicatorTransform.localScale = new Vector3(indicatorWorldScale * invX, indicatorWorldScale * invY, 1f);
+
+        float spriteTopLocalY = visual != null && visual.sprite != null ? visual.sprite.bounds.max.y : 0.2f;
+        indicatorBaseLocalPos = new Vector3(0f, spriteTopLocalY + indicatorWorldOffsetY * invY, 0f);
+        indicatorTransform.localPosition = indicatorBaseLocalPos;
+
+        indicatorRenderer = marker.AddComponent<SpriteRenderer>();
+        indicatorRenderer.sprite = mineableIndicatorSprite;
+        if (originalMaterial != null)
+            indicatorRenderer.sharedMaterial = originalMaterial;
+        indicatorRenderer.sortingLayerName = "Y-Sort";
+        indicatorRenderer.sortingOrder = 16;
+    }
+
+    private void OnInventoryChanged(int _) => RefreshIndicator();
+
+    private void RefreshIndicator()
+    {
+        if (indicatorTransform != null)
+            indicatorTransform.gameObject.SetActive(CanReceivePickaxeHit);
     }
 
     private string BuildDepositId()
@@ -55,6 +133,7 @@ public sealed class CrystalDeposit : MonoBehaviour, IPickaxeDamageable
         if (mined)
         {
             footprint.enabled = false;
+            RefreshIndicator();
             OreInventory.Collect(runtimeDepositId, tier, oreYield);
         }
 
@@ -78,6 +157,7 @@ public sealed class CrystalDeposit : MonoBehaviour, IPickaxeDamageable
 
     private void OnDisable()
     {
+        OreInventory.Changed -= OnInventoryChanged;
         if (flash == null)
             return;
 

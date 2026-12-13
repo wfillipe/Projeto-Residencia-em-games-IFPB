@@ -15,7 +15,12 @@ public sealed class GameManager : ScriptableObject
     [SerializeField, Min(1)] private int enemyHealthLevelTwo = 3;
     [SerializeField, Min(1)] private int enemyHealthLevelThree = 3;
 
-    public static GameManager Settings => Resources.Load<GameManager>("GameManager");
+    private static GameManager cached;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ClearCache() => cached = null;
+
+    public static GameManager Settings => cached != null ? cached : (cached = Resources.Load<GameManager>("GameManager"));
     public int StartingPickaxeLevel => Mathf.Clamp(startingPickaxeLevel, 1, 3);
     public int CurrentPickaxeLevel => OreInventory.PickaxeLevel;
 
